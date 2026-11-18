@@ -6,12 +6,15 @@ function NetworkBackdrop() {
   useEffect(() => {
     const canvas = ref.current;
     const context = canvas.getContext('2d');
+    if (!context) return;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame;
     let width = 0;
     let height = 0;
+    let inView = true;
     const pointer = { x: -1000, y: -1000 };
     const draw = (time = 0) => {
+      if (!inView || document.hidden) return;
       context.clearRect(0, 0, width, height);
       const step = 42;
       for (let x = 18; x < width; x += step) {
@@ -46,10 +49,20 @@ function NetworkBackdrop() {
     };
     const move = event => { const box = canvas.getBoundingClientRect(); pointer.x = event.clientX - box.left; pointer.y = event.clientY - box.top; };
     const observer = new ResizeObserver(resize);
+    const resume = () => {
+      cancelAnimationFrame(frame);
+      draw(performance.now());
+    };
+    const visibility = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      resume();
+    });
     observer.observe(canvas);
+    visibility.observe(canvas);
+    document.addEventListener('visibilitychange', resume);
     canvas.parentElement.addEventListener('pointermove', move);
     motion.addEventListener('change', resize);
-    return () => { observer.disconnect(); cancelAnimationFrame(frame); canvas.parentElement?.removeEventListener('pointermove', move); motion.removeEventListener('change', resize); };
+    return () => { observer.disconnect(); visibility.disconnect(); document.removeEventListener('visibilitychange', resume); cancelAnimationFrame(frame); canvas.parentElement?.removeEventListener('pointermove', move); motion.removeEventListener('change', resize); };
   }, []);
   return <canvas ref={ref} className="network-backdrop" aria-hidden="true" />;
 }
