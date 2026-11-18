@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import RetroHero from './RetroHero.jsx';
 import { contactMailto } from './contact.mjs';
 import {
@@ -501,6 +501,23 @@ function App() {
     [filteredProjects],
   );
 
+  const menuButton = useRef(null);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const escape = event => {
+      if (event.key !== 'Escape') return;
+      setMenuOpen(false);
+      menuButton.current?.focus();
+    };
+    const desktop = window.matchMedia('(min-width: 841px)');
+    const closeOnDesktop = () => { if (desktop.matches) setMenuOpen(false); };
+    document.addEventListener('keydown', escape);
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => {
+      document.removeEventListener('keydown', escape);
+      desktop.removeEventListener('change', closeOnDesktop);
+    };
+  }, [menuOpen]);
   const closeMenu = () => setMenuOpen(false);
   const resetProjectFilters = () => {
     setProjectQuery("");
@@ -533,6 +550,7 @@ function App() {
 
         <button
           className="icon-button mobile-menu"
+          ref={menuButton}
           type="button"
           onClick={() => setMenuOpen((open) => !open)}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
