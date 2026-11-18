@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import RetroHero from './RetroHero.jsx';
+import { contactMailto } from './contact.mjs';
 import {
   Activity,
   Award,
@@ -509,11 +510,7 @@ function App() {
   const handleContact = (event) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
-    const name = formData.get("name");
-    const message = formData.get("message");
-    const subject = encodeURIComponent(`Portfolio inquiry from ${name || "visitor"}`);
-    const body = encodeURIComponent(message || "Hi Parth, I found your portfolio.");
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    window.location.href = contactMailto(profile.email, Object.fromEntries(formData));
   };
 
   return (
