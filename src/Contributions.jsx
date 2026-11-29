@@ -4,6 +4,21 @@ import snapshot from './data/contributions.json';
 import './contributions.css';
 
 const stories = {
+  'meshery/meshery-adapter-library#215': {
+    title: 'Modernizing MeshModel generation and registration', kind: 'Engineering', icon: Code2,
+    summary: 'Proposed MeshKit-based component generation and registration through the modern registry API, with legacy migration, multiple manifest sources, cancellation, retries, and registry integration tests. Final schema selection and actual Linkerd cluster deployment remain to be verified.',
+    tags: ['Go', 'MeshKit', 'MeshModel', 'Registry API', 'Integration tests'],
+  },
+  'meshery-extensions/meshery-linkerd#670': {
+    title: 'Bringing modern MeshModel workflows to Linkerd', kind: 'Engineering', icon: Code2,
+    summary: 'Proposed adapter integration for modern component generation and registration, configurable manifest and Helm sources, component-file discovery, and release metadata error handling. Depends on Adapter Library PR #215; the temporary fork dependency must switch upstream before merging.',
+    tags: ['Go', 'Linkerd', 'Helm', 'Component discovery'],
+  },
+  'open-telemetry/opentelemetry.io#12885': {
+    title: 'Clarifying declarative SDK configuration references', kind: 'Documentation', icon: BookOpen,
+    summary: 'Proposed an update to the English SDK configuration guide: replace the outdated kitchen-sink example link with otel-sdk-config.yaml and distinguish that example from the complete Configuration Types Reference.',
+    tags: ['OpenTelemetry', 'SDK configuration', 'Documentation'],
+  },
   'meshery/meshery-operator#931': {
     title: 'Keeping the operator toolchain current', kind: 'Engineering', icon: Code2,
     summary: 'Updated the Go version in the module and Docker builder, with related linting and modernization changes for Meshery Operator.',
