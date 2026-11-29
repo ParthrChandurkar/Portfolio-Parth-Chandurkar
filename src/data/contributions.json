@@ -1,7 +1,46 @@
 {
   "author": "ParthrChandurkar",
-  "verifiedAt": "2026-11-13T18:14:07.591Z",
+  "verifiedAt": "2026-11-29T18:01:14.462Z",
   "records": [
+    {
+      "id": 5533243225,
+      "number": 670,
+      "title": "feat: integrate modern MeshModel generation and registration",
+      "repository": "meshery-extensions/meshery-linkerd",
+      "url": "https://github.com/meshery-extensions/meshery-linkerd/pull/670",
+      "status": "open",
+      "draft": false,
+      "createdAt": "2026-11-27T21:21:09Z",
+      "updatedAt": "2026-11-28T17:56:09Z",
+      "mergedAt": null,
+      "files": 8
+    },
+    {
+      "id": 5533069975,
+      "number": 215,
+      "title": "feat: modernize MeshModel component generation and registration",
+      "repository": "meshery/meshery-adapter-library",
+      "url": "https://github.com/meshery/meshery-adapter-library/pull/215",
+      "status": "open",
+      "draft": false,
+      "createdAt": "2026-11-27T21:03:42Z",
+      "updatedAt": "2026-11-28T17:30:36Z",
+      "mergedAt": null,
+      "files": 50
+    },
+    {
+      "id": 5528715370,
+      "number": 12885,
+      "title": "docs: update declarative SDK configuration example links",
+      "repository": "open-telemetry/opentelemetry.io",
+      "url": "https://github.com/open-telemetry/opentelemetry.io/pull/12885",
+      "status": "open",
+      "draft": false,
+      "createdAt": "2026-11-27T14:58:07Z",
+      "updatedAt": "2026-11-28T04:59:52Z",
+      "mergedAt": null,
+      "files": 1
+    },
     {
       "id": 5296421996,
       "number": 1378,

@@ -21,7 +21,9 @@ const stories = {
   },
 };
 const date = value => new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(new Date(value));
-const allPrsUrl = 'https://github.com/pulls?q=' + encodeURIComponent('is:pr author:ParthrChandurkar org:meshery org:layer5io');
+const allPrsUrl = 'https://github.com/pulls?q=' + encodeURIComponent('is:pr author:ParthrChandurkar org:meshery org:meshery-extensions org:layer5io org:layer5 org:open-telemetry');
+const organizationNames = { meshery: 'Meshery', 'meshery-extensions': 'Meshery Extensions', layer5io: 'Layer5', layer5: 'Layer5', 'open-telemetry': 'OpenTelemetry' };
+const organizations = [...new Set(snapshot.records.map(pr => pr.repository.split('/')[0]))].sort();
 
 export default function Contributions() {
   const [status, setStatus] = useState('all');
@@ -29,7 +31,7 @@ export default function Contributions() {
   const [query, setQuery] = useState('');
   useEffect(() => {
     document.title = 'Open Source | Parth Rajesh Chandurkar';
-    document.querySelector('meta[name="description"]')?.setAttribute('content', 'Parth Chandurkar\'s selected merged and open pull requests across Meshery and Layer5: engineering and API documentation.');
+    document.querySelector('meta[name="description"]')?.setAttribute('content', 'Parth Chandurkar\'s selected merged and open pull requests across Meshery, Layer5, and OpenTelemetry: engineering and documentation.');
   }, []);
   const counts = {
     all: snapshot.records.length,
@@ -56,7 +58,7 @@ export default function Contributions() {
           <p className="oss-eyebrow"><GitBranch size={16} /> BUILDING IN THE OPEN</p>
           <h1 id="oss-title">Open-source<br /><span>contributions.</span></h1>
           <p className="oss-lead">Parth Rajesh Chandurkar</p>
-          <p className="oss-description">Contributing to the cloud-native ecosystem, one pull request at a time. Engineering updates and clearer documentation across Meshery and Layer5.</p>
+          <p className="oss-description">Contributing to the cloud-native ecosystem, one pull request at a time. Engineering updates and clearer documentation across Meshery, Layer5, and OpenTelemetry.</p>
           <div className="oss-community-links">
             <a href="https://github.com/meshery" target="_blank" rel="noreferrer"><img src="/opensource-meshery.png" alt="" width="36" height="36" /> Meshery <ArrowUpRight size={16} /></a>
             <a href="https://github.com/layer5io" target="_blank" rel="noreferrer"><img src="/opensource-layer5.png" alt="" width="36" height="36" /> Layer5 <ArrowUpRight size={16} /></a>
@@ -75,7 +77,7 @@ export default function Contributions() {
               {['all', 'merged', 'open'].map(value => <button key={value} type="button" aria-pressed={status === value} onClick={() => setStatus(value)}>{value === 'all' ? 'All' : value === 'merged' ? 'Merged' : 'Open'} <span>{counts[value]}</span></button>)}
             </div>
             <label className="oss-search"><Search size={18} /><span className="sr-only">Search contributions</span><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search contributions" /></label>
-            <label className="oss-org"><span className="sr-only">Organization</span><select aria-label="Organization" value={organization} onChange={event => setOrganization(event.target.value)}><option value="all">All organizations</option><option value="meshery">Meshery</option><option value="layer5io">Layer5</option></select></label>
+            <label className="oss-org"><span className="sr-only">Organization</span><select aria-label="Organization" value={organization} onChange={event => setOrganization(event.target.value)}><option value="all">All organizations</option>{organizations.map(org => <option key={org} value={org}>{organizationNames[org] || org}</option>)}</select></label>
           </div>
           <div className="oss-result-line"><span aria-live="polite">{visible.length} contribution{visible.length === 1 ? '' : 's'}</span><span><Check size={14} /> Verified {date(snapshot.verifiedAt)}</span></div>
           <div className="oss-grid">

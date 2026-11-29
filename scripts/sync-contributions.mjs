@@ -11,7 +11,7 @@ async function github(path) {
 }
 
 // Search discovers contributions; individual PR records establish merge status.
-const query = `is:pr author:${author} org:meshery org:layer5io org:layer5`;
+const query = `is:pr author:${author} org:meshery org:meshery-extensions org:layer5io org:layer5 org:open-telemetry`;
 const found = [];
 for (let page = 1; ; page += 1) {
   const result = await github(`search/issues?q=${encodeURIComponent(query)}&per_page=100&page=${page}`);
