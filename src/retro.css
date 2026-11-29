@@ -59,6 +59,14 @@ button, input, textarea { border: 0; }
 .retro-stats dd { margin: 0 0 8px; font: 500 28px var(--mono); }
 .retro-stats dt { font: 10px var(--mono); color: #a9b5ad; text-transform: uppercase; }
 .section { border-top: 1px solid var(--line); }
+.current-pr-list > a { display: flex; align-items: center; gap: 18px; padding: 22px 0; border-top: 1px solid var(--line); }
+.current-pr-list > a > div { flex: 1; min-width: 0; }
+.current-pr-list h3 { font-size: 18px; font-weight: 500; line-height: 1.5; margin: 8px 0 0; overflow-wrap: anywhere; }
+.current-pr-list span { font: 11px/1.8 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.current-pr-list > a > svg, .current-pr-list .current-pr-status { color: #efbf73; }
+.current-pr-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; border-top: 1px solid var(--line); padding-top: 20px; font: 11px/1.8 var(--mono); color: var(--muted); }
+.current-pr-footer a { display: inline-flex; gap: 8px; align-items: center; color: var(--green); }
+@media(max-width: 560px) { .current-pr-list > a { flex-wrap: wrap; gap: 12px; } .current-pr-list > a > div { flex-basis: calc(100% - 40px); } .current-pr-list .current-pr-status { margin-left: 32px; } }
 .section-heading { margin-bottom: 32px; max-width: 790px; }
 .section-kicker { margin-bottom: 14px; }
 .section-heading h2 { font-size: 33px; font-weight: 500; line-height: 1.3; margin: 0; }

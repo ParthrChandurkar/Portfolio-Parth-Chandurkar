@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import RetroHero from './RetroHero.jsx';
+import CurrentContributions from './CurrentContributions.jsx';
 import { contactMailto } from './contact.mjs';
 import {
   Activity,
@@ -563,6 +564,7 @@ function App() {
 
       <main id="top">
         <RetroHero profile={profile} stats={stats} />
+        <CurrentContributions />
 
         <section className="section about-section" id="about">
           <div className="section-heading">

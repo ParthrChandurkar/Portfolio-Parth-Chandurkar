@@ -118,7 +118,11 @@ Rebuild before previewing changes. Preview does not rebuild the app or publish i
 
 ### Open-source Contributions
 
-The `/opensource` page shows selected, verified merged and open pull requests authored by `ParthrChandurkar` across Meshery and Layer5. Contributions appear as full-width dated rows, newest first, with status and organization filters, search, direct PR links, and a verification date. Closed, unmerged PRs and the community introduction (`meshery/meshery#22413`) are excluded. The sync script preserves that exclusion on future refreshes.
+The `/opensource` page shows selected, verified merged and open pull requests authored by `ParthrChandurkar` across Meshery, Meshery Extensions, Layer5, and OpenTelemetry. Contributions appear as full-width dated rows, newest first, with status and organization filters, search, direct PR links, and a verification date. Closed, unmerged PRs and the community introduction (`meshery/meshery#22413`) are excluded. The sync script preserves that exclusion on future refreshes.
+
+The homepage previews the three newest open PRs from the same snapshot in `src/CurrentContributions.jsx`; it disappears when no open PRs remain. Organization options are derived from the snapshot. Run `node --test tests/*.test.mjs` to check snapshot consistency and contact-draft behavior.
+
+As verified on 29 November 2026, the portfolio includes six selected PRs: two merged and four open. Recent open work covers Adapter Library MeshModel generation (#215), Linkerd integration (#670), and OpenTelemetry configuration documentation (#12885). These are proposed contributions, not merged releases; the summaries retain dependency and validation limitations.
 
 ```bash
 npm run sync:contributions
