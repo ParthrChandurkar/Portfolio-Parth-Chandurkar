@@ -39,6 +39,13 @@
 .oss-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .oss-pr { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 28px; padding: 24px; border: 1px solid #343c38; border-left: 3px solid #6cddcf; border-radius: 6px; background: #191e1c; transition: border-color 160ms ease; }
 .oss-pr-open { border-left-color: #f0c679; }
+.oss-pr-closed { border-left-color: #a9b5ad; }
+.oss-activity { border-top: 1px solid #343c38; }
+.oss-activity > .oss-search { margin-left: 0; max-width: 440px; }
+.oss-activity-count { color: #6cddcf; font-size: 18px; margin-left: 8px; }
+.oss-activity-nav { display: flex; flex-wrap: wrap; gap: 14px 28px; padding: 24px 0 0; font-size: 13px; }
+.oss-activity-nav a { display: inline-flex; gap: 10px; align-items: center; padding-block: 8px; border-bottom: 1px solid #343c38; }
+.oss-activity-nav span { color: #6cddcf; }
 .oss-pr-date { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-right: 24px; border-right: 1px solid #343c38; font-size: 13px; }
 .oss-pr-date time { font-weight: 700; }
 .oss-pr-date > span { color: #aeb8b4; font-size: 11px; }

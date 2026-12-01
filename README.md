@@ -122,14 +122,16 @@ The `/opensource` page shows selected, verified merged and open pull requests au
 
 The homepage previews the three newest open PRs from the same snapshot in `src/CurrentContributions.jsx`; it disappears when no open PRs remain. Organization options are derived from the snapshot. Run `node --test tests/*.test.mjs` to check snapshot consistency and contact-draft behavior.
 
-As verified on 29 November 2026, the portfolio includes six selected PRs: two merged and four open. Recent open work covers Adapter Library MeshModel generation (#215), Linkerd integration (#670), and OpenTelemetry configuration documentation (#12885). These are proposed contributions, not merged releases; the summaries retain dependency and validation limitations.
+As verified on 2 December 2026, the portfolio includes seven selected authored PRs: three merged and four open. Layer5 partner-carousel fix #8605 is now merged. Recent open work covers Adapter Library MeshModel generation (#215), Linkerd integration (#670), and OpenTelemetry configuration documentation (#12885). These are proposed contributions, not merged releases; the summaries retain dependency and validation limitations.
+
+Separate searchable sections show reviewed PRs and created upstream issues. Reviews exclude self-authored PRs and show the latest submitted review per PR, including its outcome, date, direct review link, original author, and independent PR status. Pending reviews are excluded; dismissed reviews retain their label. Created issues include open and closed reports. Neither category contributes to the authored-PR totals. The current snapshot includes 12 reviewed PRs and one created issue.
 
 ```bash
 npm run sync:contributions
 npm run build
 ```
 
-The sync script queries GitHub's public API and checks each PR's merge status before writing `src/data/contributions.json`. Review and commit this snapshot to publish refreshed statuses; visitors do not call GitHub at runtime. API failures leave the previous snapshot intact. Unauthenticated GitHub API rate limits apply.
+The sync script queries GitHub's public API, checks each PR's merge status, paginates submitted reviews, and verifies created issues before writing `src/data/contributions.json`. All categories refresh together; an API failure leaves the previous snapshot intact. Review and commit this snapshot to publish refreshed statuses; visitors do not call GitHub at runtime. Unauthenticated GitHub API rate limits apply; reviewing many PRs consumes more requests than the authored-PR refresh alone.
 
 Edit curated contribution summaries in `src/Contributions.jsx` and page styles in `src/contributions.css`. Newly discovered PRs use their GitHub titles until a summary is added. Organization logos are stored locally in `public/opensource-*.png`.
 

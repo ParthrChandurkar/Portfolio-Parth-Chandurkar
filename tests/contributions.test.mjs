@@ -20,3 +20,28 @@ test('snapshot stays newest first for contribution rows and home preview', () =>
   const dates = snapshot.records.map(pr => Date.parse(pr.mergedAt || pr.createdAt));
   assert.deepEqual(dates, [...dates].sort((a, b) => b - a));
 });
+
+test('reviewed PRs are unique, independently authored, and link to submitted reviews', () => {
+  assert.equal(new Set(snapshot.reviews.map(pr => pr.id)).size, snapshot.reviews.length);
+  for (const review of snapshot.reviews) {
+    assert.notEqual(review.prAuthor.toLowerCase(), snapshot.author.toLowerCase());
+    assert.ok(['APPROVED', 'CHANGES_REQUESTED', 'COMMENTED', 'DISMISSED'].includes(review.reviewState));
+    assert.ok(['open', 'closed', 'merged'].includes(review.status));
+    assert.ok(Number.isFinite(Date.parse(review.reviewedAt)));
+    assert.equal(review.url, `https://github.com/${review.repository}/pull/${review.number}`);
+    assert.ok(review.reviewUrl.startsWith(`${review.url}#pullrequestreview-`));
+    assert.ok(!snapshot.records.some(pr => pr.id === review.id));
+  }
+  const dates = snapshot.reviews.map(pr => Date.parse(pr.reviewedAt));
+  assert.deepEqual(dates, [...dates].sort((a, b) => b - a));
+});
+
+test('created issues use issue URLs and keep closed status separate from merged PRs', () => {
+  assert.equal(new Set(snapshot.issues.map(issue => issue.id)).size, snapshot.issues.length);
+  for (const issue of snapshot.issues) {
+    assert.equal(issue.url, `https://github.com/${issue.repository}/issues/${issue.number}`);
+    assert.ok(['open', 'closed'].includes(issue.status));
+    assert.equal(Boolean(issue.closedAt), issue.status === 'closed');
+    assert.ok(Number.isFinite(Date.parse(issue.createdAt)));
+  }
+});

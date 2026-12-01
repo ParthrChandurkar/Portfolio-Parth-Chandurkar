@@ -2,8 +2,14 @@ import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, GitMerge, GitPullRequest, Search, GitBranch, Check, Code2, BookOpen } from 'lucide-react';
 import snapshot from './data/contributions.json';
 import './contributions.css';
+import ContributionActivity from './ContributionActivity.jsx';
 
 const stories = {
+  'layer5io/layer5#8605': {
+    title: 'Fixing partner carousel destinations', kind: 'Engineering', icon: Code2,
+    summary: 'Added the missing CNCF partner anchor, linked HPE and TCS Labs to their published case studies, and kept partners without destinations as display-only logos. Merged to resolve issue #8590.',
+    tags: ['Gatsby', 'React', 'Navigation', 'Partner carousel'],
+  },
   'meshery/meshery-adapter-library#215': {
     title: 'Modernizing MeshModel generation and registration', kind: 'Engineering', icon: Code2,
     summary: 'Proposed MeshKit-based component generation and registration through the modern registry API, with legacy migration, multiple manifest sources, cancellation, retries, and registry integration tests. Final schema selection and actual Linkerd cluster deployment remain to be verified.',
@@ -85,6 +91,7 @@ export default function Contributions() {
           <div className="oss-open"><dt><GitPullRequest size={18} /> Open</dt><dd>{counts.open.toString().padStart(2, '0')}</dd></div>
           <div><dt><Code2 size={18} /> Repositories</dt><dd>{repositories.toString().padStart(2, '0')}</dd></div>
         </dl>
+        <nav className="oss-activity-nav" aria-label="Contribution sections"><a href="#contribution-list">Authored PRs <span>{counts.all}</span></a><a href="#reviews">Reviewed PRs <span>{snapshot.reviews.length}</span></a><a href="#issues">Issues created <span>{snapshot.issues.length}</span></a></nav>
         <section id="contribution-list" className="oss-work" aria-labelledby="oss-work-title">
           <div className="oss-section-heading"><div><p className="oss-eyebrow">THE CONTRIBUTION LOG</p><h2 id="oss-work-title">Small changes. Shared progress.</h2></div><a href={allPrsUrl} target="_blank" rel="noreferrer">All activity on GitHub <ArrowUpRight size={16} /></a></div>
           <div className="oss-toolbar">
@@ -115,6 +122,8 @@ export default function Contributions() {
           {!visible.length && <div className="oss-empty"><Search size={28} /><h3>No matching contributions</h3><button type="button" onClick={reset}>Reset filters</button></div>}
           <p className="oss-footnote">Selected merged and open pull requests authored by @{snapshot.author}, newest first. Statuses reflect the verification date above; GitHub has the latest review activity. Introduction and closed, unmerged PRs are excluded.</p>
         </section>
+        <ContributionActivity kind="reviews" records={snapshot.reviews} author={snapshot.author} />
+        <ContributionActivity kind="issues" records={snapshot.issues} author={snapshot.author} />
         <section className="oss-closing"><GitBranch size={30} /><div><h2>Learning by contributing.</h2><p>From maintaining build tooling to documenting APIs, every contribution is a chance to understand how shared systems work.</p></div><a href="https://github.com/ParthrChandurkar" target="_blank" rel="noreferrer">Follow my work <ArrowUpRight size={17} /></a></section>
       </main>
       <footer className="oss-footer"><span>Parth Rajesh Chandurkar</span><a href="/#contact">Get in touch <ArrowUpRight size={15} /></a></footer>
