@@ -46,6 +46,18 @@
 .oss-activity-nav { display: flex; flex-wrap: wrap; gap: 14px 28px; padding: 24px 0 0; font-size: 13px; }
 .oss-activity-nav a { display: inline-flex; gap: 10px; align-items: center; padding-block: 8px; border-bottom: 1px solid #343c38; }
 .oss-activity-nav span { color: #6cddcf; }
+.oss-activity-nav a[aria-current="page"] { color: #f1f3f2; border-bottom: 2px solid #6cddcf; }
+.oss-page .oss-intro-compact { padding-block: 36px 28px; }
+.oss-page .oss-intro-compact h1 { font-size: 42px; }
+.oss-page .oss-brand { white-space: normal; }
+.oss-page .oss-brand > img { flex-shrink: 0; }
+@media (max-width: 600px) {
+  .oss-page .oss-header { flex-wrap: wrap; }
+  .oss-page .oss-header .oss-brand span { display: inline; }
+  .oss-page .oss-header .oss-brand .oss-brand-context { display: block; color: #aeb8b4; font-size: 12px; }
+  .oss-page .oss-brand { font-size: 15px; line-height: 1.5; }
+  .oss-page .oss-intro-compact h1 { font-size: 32px; }
+}
 .oss-pr-date { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-right: 24px; border-right: 1px solid #343c38; font-size: 13px; }
 .oss-pr-date time { font-weight: 700; }
 .oss-pr-date > span { color: #aeb8b4; font-size: 11px; }
@@ -83,7 +95,6 @@
 }
 @media (max-width: 520px) {
   .oss-header, .oss-footer { padding: 20px; }
-  .oss-header .brand span:last-child { display: none; }
   .oss-main { padding: 0 20px; }
   .oss-intro { padding: 36px 0 28px; }
   .oss-intro h1 { font-size: 34px; }

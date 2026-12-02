@@ -46,14 +46,16 @@ const allPrsUrl = 'https://github.com/pulls?q=' + encodeURIComponent('is:pr auth
 const organizationNames = { meshery: 'Meshery', 'meshery-extensions': 'Meshery Extensions', layer5io: 'Layer5', layer5: 'Layer5', 'open-telemetry': 'OpenTelemetry' };
 const organizations = [...new Set(snapshot.records.map(pr => pr.repository.split('/')[0]))].sort();
 
-export default function Contributions() {
+export default function Contributions({ page = 'authored' }) {
+  const authored = page === 'authored';
+  const pageTitle = authored ? 'Open-source contributions.' : page === 'reviews' ? 'Reviewed PRs.' : 'Issues created.';
   const [status, setStatus] = useState('all');
   const [organization, setOrganization] = useState('all');
   const [query, setQuery] = useState('');
   useEffect(() => {
-    document.title = 'Open Source | Parth Rajesh Chandurkar';
+    document.title = `${pageTitle} | Parth Chandurkar`;
     document.querySelector('meta[name="description"]')?.setAttribute('content', 'Parth Chandurkar\'s selected merged and open pull requests across Meshery, Layer5, and OpenTelemetry: engineering and documentation.');
-  }, []);
+  }, [pageTitle]);
   const counts = {
     all: snapshot.records.length,
     merged: snapshot.records.filter(pr => pr.status === 'merged').length,
@@ -69,29 +71,30 @@ export default function Contributions() {
   const reset = () => { setStatus('all'); setOrganization('all'); setQuery(''); };
   return (
     <div className="oss-page">
-      <a className="oss-skip" href="#contribution-list">Skip to contributions</a>
+      <a className="oss-skip" href={authored ? '#contribution-list' : `#${page}`}>Skip to contributions</a>
       <header className="oss-header">
-        <a href="/" className="brand"><img className="brand-mark" src="/parth-mark.svg" alt="" width="38" height="38" /><span>PARTH / OPEN SOURCE</span></a>
+        <a href="/" className="brand oss-brand"><img className="brand-mark" src="/parth-mark.svg" alt="" width="38" height="38" /><span>Parth Chandurkar <span className="oss-brand-context">/ Open Source</span></span></a>
         <a href="/" className="oss-back"><ArrowLeft size={16} /> Portfolio</a>
       </header>
       <main className="oss-main">
-        <section className="oss-intro" aria-labelledby="oss-title">
+        <nav className="oss-activity-nav" aria-label="Contribution pages">{[['authored', '/opensource', 'Authored PRs', snapshot.records.length], ['reviews', '/opensource/reviews', 'Reviewed PRs', snapshot.reviews.length], ['issues', '/opensource/issues', 'Issues created', snapshot.issues.length]].map(([id, href, label, count]) => <a key={id} href={href} aria-current={page === id ? 'page' : undefined}>{label} <span>{count}</span></a>)}</nav>
+        <section className={`oss-intro ${authored ? '' : 'oss-intro-compact'}`} aria-labelledby="oss-title">
           <p className="oss-eyebrow"><GitBranch size={16} /> BUILDING IN THE OPEN</p>
-          <h1 id="oss-title">Open-source<br /><span>contributions.</span></h1>
+          <h1 id="oss-title">{authored ? <>Open-source<br /><span>contributions.</span></> : pageTitle}</h1>
           <p className="oss-lead">Parth Rajesh Chandurkar</p>
-          <p className="oss-description">Contributing to the cloud-native ecosystem, one pull request at a time. Engineering updates and clearer documentation across Meshery, Layer5, and OpenTelemetry.</p>
-          <div className="oss-community-links">
+          <p className="oss-description">{authored ? 'Contributing to the cloud-native ecosystem, one pull request at a time. Engineering updates and clearer documentation across Meshery, Layer5, and OpenTelemetry.' : page === 'reviews' ? 'Code reviews and feedback on contributions by fellow open-source developers.' : 'Upstream reports and improvements I have raised with open-source maintainers.'}</p>
+          {!authored && <p className="oss-footnote">Verified {date(snapshot.verifiedAt)}</p>}
+          {authored && <div className="oss-community-links">
             <a href="https://github.com/meshery" target="_blank" rel="noreferrer"><img src="/opensource-meshery.png" alt="" width="36" height="36" /> Meshery <ArrowUpRight size={16} /></a>
             <a href="https://github.com/layer5io" target="_blank" rel="noreferrer"><img src="/opensource-layer5.png" alt="" width="36" height="36" /> Layer5 <ArrowUpRight size={16} /></a>
-          </div>
+          </div>}
         </section>
-        <dl className="oss-metrics">
+        {authored && <><dl className="oss-metrics">
           <div><dt><GitPullRequest size={18} /> Pull requests</dt><dd>{counts.all.toString().padStart(2, '0')}</dd></div>
           <div className="oss-merged"><dt><GitMerge size={18} /> Merged</dt><dd>{counts.merged.toString().padStart(2, '0')}</dd></div>
           <div className="oss-open"><dt><GitPullRequest size={18} /> Open</dt><dd>{counts.open.toString().padStart(2, '0')}</dd></div>
           <div><dt><Code2 size={18} /> Repositories</dt><dd>{repositories.toString().padStart(2, '0')}</dd></div>
         </dl>
-        <nav className="oss-activity-nav" aria-label="Contribution sections"><a href="#contribution-list">Authored PRs <span>{counts.all}</span></a><a href="#reviews">Reviewed PRs <span>{snapshot.reviews.length}</span></a><a href="#issues">Issues created <span>{snapshot.issues.length}</span></a></nav>
         <section id="contribution-list" className="oss-work" aria-labelledby="oss-work-title">
           <div className="oss-section-heading"><div><p className="oss-eyebrow">THE CONTRIBUTION LOG</p><h2 id="oss-work-title">Small changes. Shared progress.</h2></div><a href={allPrsUrl} target="_blank" rel="noreferrer">All activity on GitHub <ArrowUpRight size={16} /></a></div>
           <div className="oss-toolbar">
@@ -122,8 +125,8 @@ export default function Contributions() {
           {!visible.length && <div className="oss-empty"><Search size={28} /><h3>No matching contributions</h3><button type="button" onClick={reset}>Reset filters</button></div>}
           <p className="oss-footnote">Selected merged and open pull requests authored by @{snapshot.author}, newest first. Statuses reflect the verification date above; GitHub has the latest review activity. Introduction and closed, unmerged PRs are excluded.</p>
         </section>
-        <ContributionActivity kind="reviews" records={snapshot.reviews} author={snapshot.author} />
-        <ContributionActivity kind="issues" records={snapshot.issues} author={snapshot.author} />
+        </>}
+        {!authored && <ContributionActivity kind={page} records={snapshot[page]} author={snapshot.author} />}
         <section className="oss-closing"><GitBranch size={30} /><div><h2>Learning by contributing.</h2><p>From maintaining build tooling to documenting APIs, every contribution is a chance to understand how shared systems work.</p></div><a href="https://github.com/ParthrChandurkar" target="_blank" rel="noreferrer">Follow my work <ArrowUpRight size={17} /></a></section>
       </main>
       <footer className="oss-footer"><span>Parth Rajesh Chandurkar</span><a href="/#contact">Get in touch <ArrowUpRight size={15} /></a></footer>

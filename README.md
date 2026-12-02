@@ -124,7 +124,7 @@ The homepage previews the three newest open PRs from the same snapshot in `src/C
 
 As verified on 2 December 2026, the portfolio includes seven selected authored PRs: three merged and four open. Layer5 partner-carousel fix #8605 is now merged. Recent open work covers Adapter Library MeshModel generation (#215), Linkerd integration (#670), and OpenTelemetry configuration documentation (#12885). These are proposed contributions, not merged releases; the summaries retain dependency and validation limitations.
 
-Separate searchable sections show reviewed PRs and created upstream issues. Reviews exclude self-authored PRs and show the latest submitted review per PR, including its outcome, date, direct review link, original author, and independent PR status. Pending reviews are excluded; dismissed reviews retain their label. Created issues include open and closed reports. Neither category contributes to the authored-PR totals. The current snapshot includes 12 reviewed PRs and one created issue.
+Separate searchable pages show [reviewed PRs](https://parth-chandurkar.vercel.app/opensource/reviews) and [created upstream issues](https://parth-chandurkar.vercel.app/opensource/issues); `/opensource` contains authored PRs only. Shared navigation highlights the current page. Existing `/opensource#reviews` and `/opensource#issues` links resolve to the new routes. Reviews exclude self-authored PRs and show the latest submitted review per PR, including its outcome, date, direct review link, original author, and independent PR status. Pending reviews are excluded; dismissed reviews retain their label. Created issues include open and closed reports. Neither category contributes to the authored-PR totals. The current snapshot includes 12 reviewed PRs and one created issue.
 
 ```bash
 npm run sync:contributions
@@ -197,7 +197,7 @@ Before publishing content changes, verify:
 
 ## Deployment
 
-The public site is deployed on Vercel. Build settings are managed through the connected Vercel project; `vercel.json` rewrites `/opensource` and `/opensource/` to the app entry point so direct visits and refreshes work.
+The public site is deployed on Vercel. Build settings are managed through the connected Vercel project; `vercel.json` rewrites `/opensource`, `/opensource/reviews`, and `/opensource/issues` (including trailing-slash variants) to the app entry point so direct visits and refreshes work.
 
 ### Build Configuration
 

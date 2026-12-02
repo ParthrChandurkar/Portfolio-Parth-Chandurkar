@@ -1,6 +1,10 @@
 {
   "rewrites": [
     { "source": "/opensource", "destination": "/index.html" },
-    { "source": "/opensource/", "destination": "/index.html" }
+    { "source": "/opensource/", "destination": "/index.html" },
+    { "source": "/opensource/reviews", "destination": "/index.html" },
+    { "source": "/opensource/reviews/", "destination": "/index.html" },
+    { "source": "/opensource/issues", "destination": "/index.html" },
+    { "source": "/opensource/issues/", "destination": "/index.html" }
   ]
 }
