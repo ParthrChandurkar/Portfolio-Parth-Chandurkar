@@ -5,6 +5,11 @@ import './contributions.css';
 import ContributionActivity from './ContributionActivity.jsx';
 
 const stories = {
+  'layer5io/docs#1395': {
+    title: 'Keeping navbar search usable at intermediate widths', kind: 'Engineering', icon: Code2,
+    summary: 'Moved the wider navbar padding to the 1200px breakpoint so the search input retains room at intermediate screen widths. Preserved mobile and large-desktop padding without JavaScript or structural changes.',
+    tags: ['Responsive CSS', 'Hugo', 'Navigation', 'Search'],
+  },
   'layer5io/layer5#8605': {
     title: 'Fixing partner carousel destinations', kind: 'Engineering', icon: Code2,
     summary: 'Added the missing CNCF partner anchor, linked HPE and TCS Labs to their published case studies, and kept partners without destinations as display-only logos. Merged to resolve issue #8590.',
