@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const author = 'ParthrChandurkar';
 // Keep the introductory PR out of the curated portfolio, including future refreshes.
@@ -23,9 +23,18 @@ async function search(query) {
 }
 // Search discovers contributions; individual PR records establish merge status.
 const found = await search(`is:pr author:${author} org:meshery org:meshery-extensions org:layer5io org:layer5 org:open-telemetry`);
+// GitHub search can lag behind PR creation. Recheck known and explicitly supplied PRs directly.
+const previous = JSON.parse(await readFile(new URL('../src/data/contributions.json', import.meta.url), 'utf8'));
+const paths = new Set(found.map(item => new URL(item.pull_request.url).pathname.slice(1)));
+for (const pr of previous.records) paths.add(`repos/${pr.repository}/pulls/${pr.number}`);
+for (const value of process.argv.slice(2)) {
+  const url = new URL(value);
+  const match = url.pathname.match(/^\/([^/]+)\/([^/]+)\/pull\/(\d+)\/?$/);
+  if (url.protocol !== 'https:' || url.hostname !== 'github.com' || !match) throw new Error('Supply a GitHub PR URL: https://github.com/owner/repo/pull/number');
+  paths.add(`repos/${match[1]}/${match[2]}/pulls/${match[3]}`);
+}
 const records = [];
-for (const item of found) {
-  const path = new URL(item.pull_request.url).pathname.slice(1);
+for (const path of paths) {
   const pr = await github(path);
   if (pr.user.login.toLowerCase() !== author.toLowerCase()) throw new Error('Unexpected PR author');
   if (!pr.merged_at && pr.state !== 'open') continue;

@@ -5,6 +5,11 @@ import './contributions.css';
 import ContributionActivity from './ContributionActivity.jsx';
 
 const stories = {
+  'layer5io/layer5#8619': {
+    title: 'Fixing conflicting community member filters', kind: 'Engineering', icon: Code2,
+    summary: 'Made Active, Inactive, and All Members mutually exclusive while preserving badge and role filters. Kept Active as the initial selection and aligned dropdown chips with directory results. Merged to resolve issue #8613.',
+    tags: ['React', 'State management', 'Community directory', 'Filters'],
+  },
   'layer5io/docs#1395': {
     title: 'Keeping navbar search usable at intermediate widths', kind: 'Engineering', icon: Code2,
     summary: 'Moved the wider navbar padding to the 1200px breakpoint so the search input retains room at intermediate screen widths. Preserved mobile and large-desktop padding without JavaScript or structural changes.',

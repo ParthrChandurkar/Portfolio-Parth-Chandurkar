@@ -122,7 +122,7 @@ The `/opensource` page shows selected, verified merged and open pull requests au
 
 The homepage previews the three newest open PRs from the same snapshot in `src/CurrentContributions.jsx`; it disappears when no open PRs remain. Organization options are derived from the snapshot. Run `node --test tests/*.test.mjs` to check snapshot consistency and contact-draft behavior.
 
-As verified on 2 December 2026, the portfolio includes eight selected authored PRs: four merged and four open. Latest merged work includes Layer5 Docs navbar search fix #1395 and Layer5 partner-carousel fix #8605. Recent open work covers Adapter Library MeshModel generation (#215), Linkerd integration (#670), and OpenTelemetry configuration documentation (#12885). These are proposed contributions, not merged releases; the summaries retain dependency and validation limitations.
+As verified on 2 December 2026, the portfolio includes nine selected authored PRs: five merged and four open. Latest merged work includes Layer5 community member-filter fix #8619, Layer5 Docs navbar search fix #1395, and Layer5 partner-carousel fix #8605. Recent open work covers Adapter Library MeshModel generation (#215), Linkerd integration (#670), and OpenTelemetry configuration documentation (#12885). These are proposed contributions, not merged releases; the summaries retain dependency and validation limitations.
 
 Separate searchable pages show [reviewed PRs](https://parth-chandurkar.vercel.app/opensource/reviews) and [created upstream issues](https://parth-chandurkar.vercel.app/opensource/issues); `/opensource` contains authored PRs only. Shared navigation highlights the current page. Existing `/opensource#reviews` and `/opensource#issues` links resolve to the new routes. Reviews exclude self-authored PRs and show the latest submitted review per PR, including its outcome, date, direct review link, original author, and independent PR status. Pending reviews are excluded; dismissed reviews retain their label. Created issues include open and closed reports. Neither category contributes to the authored-PR totals. The current snapshot includes 15 reviewed PRs and two created issues, including community member-filter report #8613.
 
@@ -130,6 +130,8 @@ Separate searchable pages show [reviewed PRs](https://parth-chandurkar.vercel.ap
 npm run sync:contributions
 npm run build
 ```
+
+If a new PR is missing from GitHub search, supply its URL directly: `npm run sync:contributions -- https://github.com/layer5io/layer5/pull/8619`. The sync verifies authorship and merge status through the PR endpoint, deduplicates results, and rechecks previously recorded PRs on future refreshes so search-index delays do not remove known contributions. Closed, unmerged and explicitly excluded PRs remain omitted.
 
 The sync script queries GitHub's public API, checks each PR's merge status, paginates submitted reviews, and verifies created issues before writing `src/data/contributions.json`. All categories refresh together; an API failure leaves the previous snapshot intact. Review and commit this snapshot to publish refreshed statuses; visitors do not call GitHub at runtime. Unauthenticated GitHub API rate limits apply; reviewing many PRs consumes more requests than the authored-PR refresh alone.
 

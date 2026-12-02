@@ -3,6 +3,12 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const snapshot = JSON.parse(await readFile(new URL('../src/data/contributions.json', import.meta.url), 'utf8'));
+test('directly verified community filter fix is retained despite delayed search indexing', () => {
+  const pr = snapshot.records.find(pr => pr.repository === 'layer5io/layer5' && pr.number === 8619);
+  assert.ok(pr);
+  assert.equal(pr.status, 'merged');
+  assert.ok(pr.mergedAt);
+});
 test('contribution snapshot has unique upstream PR links and consistent statuses', () => {
   assert.equal(snapshot.author, 'ParthrChandurkar');
   assert.ok(Number.isFinite(Date.parse(snapshot.verifiedAt)));
