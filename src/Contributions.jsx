@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight, GitMerge, GitPullRequest, Search, GitBranch, C
 import snapshot from './data/contributions.json';
 import './contributions.css';
 import ContributionActivity from './ContributionActivity.jsx';
+import { groupContributions } from './contribution-groups.mjs';
 
 const stories = {
   'meshery/meshery-operator#985': {
@@ -67,27 +68,29 @@ const stories = {
   },
 };
 const date = value => new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(new Date(value));
-const allPrsUrl = 'https://github.com/pulls?q=' + encodeURIComponent('is:pr author:ParthrChandurkar org:meshery org:meshery-extensions org:layer5io org:layer5 org:open-telemetry');
 const organizationNames = { meshery: 'Meshery', 'meshery-extensions': 'Meshery Extensions', layer5io: 'Layer5', layer5: 'Layer5', 'open-telemetry': 'OpenTelemetry' };
-const organizations = [...new Set(snapshot.records.map(pr => pr.repository.split('/')[0]))].sort();
+const groups = groupContributions(snapshot.records);
 
 export default function Contributions({ page = 'authored' }) {
-  const authored = page === 'authored';
-  const pageTitle = authored ? 'Open-source contributions.' : page === 'reviews' ? 'Reviewed PRs.' : 'Issues created.';
+  const authored = page === 'authored' || page === 'other';
+  const records = groups[page] || [];
+  const organizations = [...new Set(records.map(pr => pr.repository.split('/')[0]))].sort();
+  const allPrsUrl = 'https://github.com/pulls?q=' + encodeURIComponent(`is:pr author:${snapshot.author} ${page === 'other' ? '-org:meshery -org:meshery-extensions -org:layer5io -org:layer5' : 'org:meshery org:meshery-extensions org:layer5io org:layer5'}`);
+  const pageTitle = page === 'authored' ? 'Meshery & Layer5 PRs.' : page === 'other' ? 'Other project PRs.' : page === 'reviews' ? 'Reviewed PRs.' : 'Issues created.';
   const [status, setStatus] = useState('all');
   const [organization, setOrganization] = useState('all');
   const [query, setQuery] = useState('');
   useEffect(() => {
     document.title = `${pageTitle} | Parth Chandurkar`;
-    document.querySelector('meta[name="description"]')?.setAttribute('content', 'Parth Chandurkar\'s selected merged and open pull requests across Meshery, Layer5, and OpenTelemetry: engineering and documentation.');
+    document.querySelector('meta[name="description"]')?.setAttribute('content', `${pageTitle} Verified open-source activity by Parth Chandurkar.`);
   }, [pageTitle]);
   const counts = {
-    all: snapshot.records.length,
-    merged: snapshot.records.filter(pr => pr.status === 'merged').length,
-    open: snapshot.records.filter(pr => pr.status === 'open').length,
+    all: records.length,
+    merged: records.filter(pr => pr.status === 'merged').length,
+    open: records.filter(pr => pr.status === 'open').length,
   };
-  const repositories = new Set(snapshot.records.map(pr => pr.repository)).size;
-  const visible = snapshot.records.filter(pr => {
+  const repositories = new Set(records.map(pr => pr.repository)).size;
+  const visible = records.filter(pr => {
     const story = stories[`${pr.repository}#${pr.number}`];
     return (status === 'all' || pr.status === status)
       && (organization === 'all' || pr.repository.startsWith(`${organization}/`))
@@ -102,14 +105,14 @@ export default function Contributions({ page = 'authored' }) {
         <a href="/" className="oss-back"><ArrowLeft size={16} /> Portfolio</a>
       </header>
       <main className="oss-main">
-        <nav className="oss-activity-nav" aria-label="Contribution pages">{[['authored', '/opensource', 'Authored PRs', snapshot.records.length], ['reviews', '/opensource/reviews', 'Reviewed PRs', snapshot.reviews.length], ['issues', '/opensource/issues', 'Issues created', snapshot.issues.length]].map(([id, href, label, count]) => <a key={id} href={href} aria-current={page === id ? 'page' : undefined}>{label} <span>{count}</span></a>)}</nav>
+        <nav className="oss-activity-nav" aria-label="Contribution pages">{[['authored', '/opensource', 'Meshery & Layer5', groups.authored.length], ['other', '/opensource/other', 'Other projects', groups.other.length], ['reviews', '/opensource/reviews', 'Reviewed PRs', snapshot.reviews.length], ['issues', '/opensource/issues', 'Issues created', snapshot.issues.length]].map(([id, href, label, count]) => <a key={id} href={href} aria-current={page === id ? 'page' : undefined}>{label} <span>{count}</span></a>)}</nav>
         <section className={`oss-intro ${authored ? '' : 'oss-intro-compact'}`} aria-labelledby="oss-title">
           <p className="oss-eyebrow"><GitBranch size={16} /> BUILDING IN THE OPEN</p>
-          <h1 id="oss-title">{authored ? <>Open-source<br /><span>contributions.</span></> : pageTitle}</h1>
+          <h1 id="oss-title">{authored ? <>{page === 'other' ? 'Other projects' : 'Meshery & Layer5'}<br /><span>contributions.</span></> : pageTitle}</h1>
           <p className="oss-lead">Parth Rajesh Chandurkar</p>
-          <p className="oss-description">{authored ? 'Contributing to the cloud-native ecosystem, one pull request at a time. Engineering updates and clearer documentation across Meshery, Layer5, and OpenTelemetry.' : page === 'reviews' ? 'Code reviews and feedback on contributions by fellow open-source developers.' : 'Upstream reports and improvements I have raised with open-source maintainers.'}</p>
+          <p className="oss-description">{page === 'authored' ? 'Engineering updates and documentation across Meshery, Meshery Extensions, and Layer5.' : page === 'other' ? 'Contributions to OpenTelemetry and projects beyond the Meshery and Layer5 ecosystem.' : page === 'reviews' ? 'Code reviews and feedback on contributions by fellow open-source developers.' : 'Upstream reports and improvements I have raised with open-source maintainers.'}</p>
           {!authored && <p className="oss-footnote">Verified {date(snapshot.verifiedAt)}</p>}
-          {authored && <div className="oss-community-links">
+          {page === 'authored' && <div className="oss-community-links">
             <a href="https://github.com/meshery" target="_blank" rel="noreferrer"><img src="/opensource-meshery.png" alt="" width="36" height="36" /> Meshery <ArrowUpRight size={16} /></a>
             <a href="https://github.com/layer5io" target="_blank" rel="noreferrer"><img src="/opensource-layer5.png" alt="" width="36" height="36" /> Layer5 <ArrowUpRight size={16} /></a>
           </div>}

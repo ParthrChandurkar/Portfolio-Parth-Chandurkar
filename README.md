@@ -118,6 +118,8 @@ Rebuild before previewing changes. Preview does not rebuild the app or publish i
 
 ### Open-source Contributions
 
+Authored PRs are split by repository owner: `/opensource` contains `meshery`, `meshery-extensions`, `layer5io`, and `layer5`; `/opensource/other` contains all other organizations present in the verified snapshot, including OpenTelemetry. Counts, organization filters, and GitHub activity links are scoped to the selected group. The existing reviewed-PR and created-issue pages remain independent and cover all organizations. Both authored pages support direct visits and trailing-slash URLs.
+
 The `/opensource` page shows selected, verified merged and open pull requests authored by `ParthrChandurkar` across Meshery, Meshery Extensions, Layer5, and OpenTelemetry. Contributions appear as full-width dated rows, newest first, with status and organization filters, search, direct PR links, and a verification date. Closed, unmerged PRs and the community introduction (`meshery/meshery#22413`) are excluded. The sync script preserves that exclusion on future refreshes.
 
 The homepage previews the three newest open PRs from the same snapshot in `src/CurrentContributions.jsx`; it disappears when no open PRs remain. Organization options are derived from the snapshot. Run `node --test tests/*.test.mjs` to check snapshot consistency and contact-draft behavior.
