@@ -4,6 +4,8 @@ const author = 'ParthrChandurkar';
 // Keep the introductory PR out of the curated portfolio, including future refreshes.
 const excluded = new Set(['meshery/meshery#22413']);
 const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'parth-portfolio' };
+const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
+if (token) headers.Authorization = `Bearer ${token}`;
 async function github(path) {
   const response = await fetch(`https://api.github.com/${path}`, { headers });
   if (!response.ok) throw new Error(`GitHub returned ${response.status} for ${path}`);
@@ -13,7 +15,7 @@ async function github(path) {
 async function search(query) {
   const found = [];
   for (let page = 1; ; page += 1) {
-    const result = await github(`search/issues?q=${encodeURIComponent(query)}&per_page=100&page=${page}`);
+    const result = await github(`search/issues?q=${encodeURIComponent(`is:public ${query}`)}&per_page=100&page=${page}`);
     if (result.incomplete_results) throw new Error('GitHub returned incomplete search results; snapshot retained.');
     if (result.total_count > 1000) throw new Error('Search exceeds GitHub limit; narrow the query before refreshing.');
     found.push(...result.items);
@@ -36,6 +38,7 @@ for (const value of process.argv.slice(2)) {
 const records = [];
 for (const path of paths) {
   const pr = await github(path);
+  if (pr.base.repo.private) throw new Error('Private repositories cannot be published in this portfolio.');
   if (pr.user.login.toLowerCase() !== author.toLowerCase()) throw new Error('Unexpected PR author');
   if (!pr.merged_at && pr.state !== 'open') continue;
   if (excluded.has(`${pr.base.repo.full_name}#${pr.number}`)) continue;

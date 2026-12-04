@@ -5,6 +5,21 @@ import './contributions.css';
 import ContributionActivity from './ContributionActivity.jsx';
 
 const stories = {
+  'meshery/meshery-operator#985': {
+    title: 'Reporting broker readiness after rollout completion', kind: 'Engineering', icon: Code2,
+    summary: 'Made Broker readiness wait for the observed StatefulSet generation and all desired replicas to be updated and ready on the same revision. Preserved endpoint availability during rollout and added controller regression coverage; a live kind rollout was not run locally.',
+    tags: ['Go', 'Kubernetes', 'StatefulSet', 'Readiness', 'Controller tests'],
+  },
+  'meshery/meshery-operator#983': {
+    title: 'Connecting multi-replica NATS brokers', kind: 'Engineering', icon: Code2,
+    summary: 'Configured NATS routes between StatefulSet replicas through the headless Service while retaining the existing client Service and single-replica behavior. Added rendered-config tests and verified cross-worker messaging and scale-down in a three-node kind cluster.',
+    tags: ['Go', 'NATS', 'Kubernetes', 'Clustering', 'kind'],
+  },
+  'layer5io/layer5#8628': {
+    title: 'Preserving integration results with duplicate titles', kind: 'Engineering', icon: Code2,
+    summary: 'Used each integration\'s unique slug as its search document ID so integrations sharing a display title remain separate results. Preserved title-based matching and verified duplicate-title results for Google Cloud Platform, AWS Elastic Kubernetes Service, and Fluentd Operator.',
+    tags: ['Search', 'Gatsby', 'Integrations', 'Bug fix'],
+  },
   'layer5io/layer5#8619': {
     title: 'Fixing conflicting community member filters', kind: 'Engineering', icon: Code2,
     summary: 'Made Active, Inactive, and All Members mutually exclusive while preserving badge and role filters. Kept Active as the initial selection and aligned dropdown chips with directory results. Merged to resolve issue #8613.',
@@ -32,7 +47,7 @@ const stories = {
   },
   'open-telemetry/opentelemetry.io#12885': {
     title: 'Clarifying declarative SDK configuration references', kind: 'Documentation', icon: BookOpen,
-    summary: 'Proposed an update to the English SDK configuration guide: replace the outdated kitchen-sink example link with otel-sdk-config.yaml and distinguish that example from the complete Configuration Types Reference.',
+    summary: 'Updated the English SDK configuration guide to replace the outdated kitchen-sink link with the v1.2.0 otel-sdk-config.yaml example and distinguish that example from the complete Configuration Types Reference. Also refreshed the link-check cache.',
     tags: ['OpenTelemetry', 'SDK configuration', 'Documentation'],
   },
   'meshery/meshery-operator#931': {
