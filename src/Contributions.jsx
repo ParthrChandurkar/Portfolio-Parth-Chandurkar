@@ -6,6 +6,21 @@ import ContributionActivity from './ContributionActivity.jsx';
 import { groupContributions } from './contribution-groups.mjs';
 
 const stories = {
+  'meshery/meshery#25095': {
+    title: 'Exporting Kubernetes connection diagnostics', kind: 'Engineering', icon: Code2,
+    summary: 'Added mesheryctl connection view --diagnostics to export a JSON report for a Kubernetes connection, with an optional saved copy. Reports include recognized Operator, MeshSync, and Broker statuses and diagnostic next steps while omitting credentials, endpoints, identifiers, and raw errors. Added CLI documentation and regression coverage.',
+    tags: ['Go', 'mesheryctl', 'Kubernetes', 'Diagnostics', 'CLI'],
+  },
+  'layer5io/layer5#8677': {
+    title: 'Opening the Newcomers Guide at the right section', kind: 'Engineering', icon: Code2,
+    summary: 'URL-encoded the apostrophe in the handbook anchor so the Newcomers Guide opens directly at the Newcomer\'s Path section. Verified navigation in light and dark modes with a preview-style base path; the Hugo production build passed.',
+    tags: ['Hugo', 'Navigation', 'URL encoding', 'Community'],
+  },
+  'meshery/meshery-operator#989': {
+    title: 'Refreshing MeshSync endpoints when the NATS Service changes', kind: 'Engineering', icon: Code2,
+    summary: 'Added a watch on the NATS client Service so namespace-only Broker references refresh automatically without requiring a Broker custom resource. Envtest coverage verifies same-namespace and cross-namespace port changes update both BROKER_URL and publishing status, with Deployment readiness simulated.',
+    tags: ['Go', 'Kubernetes', 'MeshSync', 'NATS', 'Controller tests'],
+  },
   'meshery/meshery-operator#985': {
     title: 'Reporting broker readiness after rollout completion', kind: 'Engineering', icon: Code2,
     summary: 'Made Broker readiness wait for the observed StatefulSet generation and all desired replicas to be updated and ready on the same revision. Preserved endpoint availability during rollout and added controller regression coverage; a live kind rollout was not run locally.',

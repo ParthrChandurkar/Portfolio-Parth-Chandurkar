@@ -1,7 +1,46 @@
 {
   "author": "ParthrChandurkar",
-  "verifiedAt": "2026-12-04T08:56:59.870Z",
+  "verifiedAt": "2026-12-08T10:10:58.625Z",
   "records": [
+    {
+      "id": 5665734632,
+      "number": 25095,
+      "title": "feat(mesheryctl): export Kubernetes connection diagnostics",
+      "repository": "meshery/meshery",
+      "url": "https://github.com/meshery/meshery/pull/25095",
+      "status": "merged",
+      "draft": false,
+      "createdAt": "2026-12-05T17:31:59Z",
+      "updatedAt": "2026-12-07T15:50:27Z",
+      "mergedAt": "2026-12-07T15:48:46Z",
+      "files": 7
+    },
+    {
+      "id": 5678160536,
+      "number": 8677,
+      "title": "[Hugo] Fix the Newcomers’ Guide anchor",
+      "repository": "layer5io/layer5",
+      "url": "https://github.com/layer5io/layer5/pull/8677",
+      "status": "merged",
+      "draft": false,
+      "createdAt": "2026-12-06T17:17:11Z",
+      "updatedAt": "2026-12-07T04:52:04Z",
+      "mergedAt": "2026-12-07T04:49:17Z",
+      "files": 1
+    },
+    {
+      "id": 5648989110,
+      "number": 989,
+      "title": "[MeshSync] Refresh namespace-only Broker endpoints when the NATS Service changes",
+      "repository": "meshery/meshery-operator",
+      "url": "https://github.com/meshery/meshery-operator/pull/989",
+      "status": "merged",
+      "draft": false,
+      "createdAt": "2026-12-04T15:10:58Z",
+      "updatedAt": "2026-12-04T17:33:15Z",
+      "mergedAt": "2026-12-04T17:28:32Z",
+      "files": 7
+    },
     {
       "id": 5643140612,
       "number": 985,
@@ -76,7 +115,7 @@
       "status": "merged",
       "draft": false,
       "createdAt": "2026-12-01T19:29:17Z",
-      "updatedAt": "2026-12-02T07:47:12Z",
+      "updatedAt": "2026-12-05T08:28:42Z",
       "mergedAt": "2026-12-02T07:26:04Z",
       "files": 1
     },
@@ -161,13 +200,61 @@
   ],
   "reviews": [
     {
+      "id": 5650490215,
+      "number": 3376,
+      "title": "[Catalog] Fix CLI design import instructions",
+      "repository": "meshery/meshery.io",
+      "url": "https://github.com/meshery/meshery.io/pull/3376",
+      "prAuthor": "Aakriti0207",
+      "status": "open",
+      "reviewState": "APPROVED",
+      "reviewedAt": "2026-12-05T04:58:09Z",
+      "reviewUrl": "https://github.com/meshery/meshery.io/pull/3376#pullrequestreview-6200656136"
+    },
+    {
+      "id": 5652999519,
+      "number": 3380,
+      "title": "[Docs] Remove the dead CNCF Meshery Community RSVP link from README",
+      "repository": "meshery/meshery.io",
+      "url": "https://github.com/meshery/meshery.io/pull/3380",
+      "prAuthor": "adityamukesh",
+      "status": "merged",
+      "reviewState": "APPROVED",
+      "reviewedAt": "2026-12-05T04:54:34Z",
+      "reviewUrl": "https://github.com/meshery/meshery.io/pull/3380#pullrequestreview-6200633904"
+    },
+    {
+      "id": 5658758928,
+      "number": 3381,
+      "title": "[Homepage] Fix outdated 'Create your own model' docs link",
+      "repository": "meshery/meshery.io",
+      "url": "https://github.com/meshery/meshery.io/pull/3381",
+      "prAuthor": "BABY-CLOUD001",
+      "status": "merged",
+      "reviewState": "APPROVED",
+      "reviewedAt": "2026-12-05T04:53:00Z",
+      "reviewUrl": "https://github.com/meshery/meshery.io/pull/3381#pullrequestreview-6200626584"
+    },
+    {
+      "id": 5642749878,
+      "number": 24972,
+      "title": "fix(server): record failed adapter actions as error events",
+      "repository": "meshery/meshery",
+      "url": "https://github.com/meshery/meshery/pull/24972",
+      "prAuthor": "hiyach28",
+      "status": "open",
+      "reviewState": "COMMENTED",
+      "reviewedAt": "2026-12-04T12:19:53Z",
+      "reviewUrl": "https://github.com/meshery/meshery/pull/24972#pullrequestreview-6188789589"
+    },
+    {
       "id": 5642982309,
       "number": 3372,
-      "title": "[CI] Point the component/ui label comment at the current E2E testing guide",
+      "title": "[CI] Fix dead links in the label-commenter comments",
       "repository": "meshery/meshery.io",
       "url": "https://github.com/meshery/meshery.io/pull/3372",
       "prAuthor": "adityamukesh",
-      "status": "open",
+      "status": "merged",
       "reviewState": "APPROVED",
       "reviewedAt": "2026-12-04T08:41:59Z",
       "reviewUrl": "https://github.com/meshery/meshery.io/pull/3372#pullrequestreview-6185936706"
@@ -215,7 +302,7 @@
       "repository": "layer5io/layer5",
       "url": "https://github.com/layer5io/layer5/pull/8634",
       "prAuthor": "saurabhraghuvanshii",
-      "status": "open",
+      "status": "closed",
       "reviewState": "CHANGES_REQUESTED",
       "reviewedAt": "2026-12-04T06:14:57Z",
       "reviewUrl": "https://github.com/layer5io/layer5/pull/8634#pullrequestreview-6184315245"
@@ -223,7 +310,7 @@
     {
       "id": 5624159343,
       "number": 24906,
-      "title": "fix(ui): key getUserDesigns cache on its filters so My Designs stops showing switcher designs",
+      "title": "fix(ui): key getUserDesigns cache on its filters so My Designs stops showing other tabs' designs",
       "repository": "meshery/meshery",
       "url": "https://github.com/meshery/meshery/pull/24906",
       "prAuthor": "Karman580",
@@ -367,7 +454,7 @@
     {
       "id": 5560155079,
       "number": 1211,
-      "title": "docs: fix typos in the utils README and the gitflow guide",
+      "title": "docs: fix typos in utils readme and gitflow contributing guide",
       "repository": "meshery/meshkit",
       "url": "https://github.com/meshery/meshkit/pull/1211",
       "prAuthor": "adityamukesh",
@@ -427,6 +514,61 @@
   ],
   "issues": [
     {
+      "id": 6840878990,
+      "number": 1020,
+      "title": "[Docs] Copy as Markdown omits the All actions table",
+      "repository": "blowhorn-ai/blowhorn-site",
+      "url": "https://github.com/blowhorn-ai/blowhorn-site/issues/1020",
+      "status": "open",
+      "stateReason": null,
+      "createdAt": "2026-12-07T07:45:52Z",
+      "closedAt": null
+    },
+    {
+      "id": 6840628189,
+      "number": 1019,
+      "title": "[Website] Show Windows Preview requirements in the Download page’s “What you need” section",
+      "repository": "blowhorn-ai/blowhorn-site",
+      "url": "https://github.com/blowhorn-ai/blowhorn-site/issues/1019",
+      "status": "open",
+      "stateReason": null,
+      "createdAt": "2026-12-07T07:29:07Z",
+      "closedAt": null
+    },
+    {
+      "id": 6816289978,
+      "number": 8659,
+      "title": "[Hugo migration] Newcomers’ Guide skips the Newcomer’s Path section",
+      "repository": "layer5io/layer5",
+      "url": "https://github.com/layer5io/layer5/issues/8659",
+      "status": "closed",
+      "stateReason": "completed",
+      "createdAt": "2026-12-05T19:11:33Z",
+      "closedAt": "2026-12-07T04:49:34Z"
+    },
+    {
+      "id": 6798286955,
+      "number": 25025,
+      "title": "[mesheryctl] Export a shareable diagnostics report for one Kubernetes connection",
+      "repository": "meshery/meshery",
+      "url": "https://github.com/meshery/meshery/issues/25025",
+      "status": "closed",
+      "stateReason": "completed",
+      "createdAt": "2026-12-04T18:04:33Z",
+      "closedAt": "2026-12-07T15:48:47Z"
+    },
+    {
+      "id": 6792952363,
+      "number": 988,
+      "title": "[MeshSync] Broker Service changes leave namespace-only references on a stale NATS endpoint",
+      "repository": "meshery/meshery-operator",
+      "url": "https://github.com/meshery/meshery-operator/issues/988",
+      "status": "closed",
+      "stateReason": "completed",
+      "createdAt": "2026-12-04T13:17:31Z",
+      "closedAt": "2026-12-04T17:28:35Z"
+    },
+    {
       "id": 6785944532,
       "number": 984,
       "title": "[Broker] Ready condition reports the new generation before the NATS rollout completes",
@@ -454,10 +596,10 @@
       "title": "[Catalog] Design-sharing link misses the UI publishing instructions",
       "repository": "meshery/meshery.io",
       "url": "https://github.com/meshery/meshery.io/issues/3366",
-      "status": "open",
-      "stateReason": null,
+      "status": "closed",
+      "stateReason": "completed",
       "createdAt": "2026-12-03T18:06:35Z",
-      "closedAt": null
+      "closedAt": "2026-12-07T07:10:29Z"
     },
     {
       "id": 6775175493,
@@ -465,10 +607,10 @@
       "title": "[Homepage] Create your own model link points to an outdated docs section",
       "repository": "meshery/meshery.io",
       "url": "https://github.com/meshery/meshery.io/issues/3365",
-      "status": "open",
-      "stateReason": null,
+      "status": "closed",
+      "stateReason": "completed",
       "createdAt": "2026-12-03T18:06:30Z",
-      "closedAt": null
+      "closedAt": "2026-12-06T14:59:37Z"
     },
     {
       "id": 6775173915,
