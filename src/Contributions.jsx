@@ -160,6 +160,7 @@ export default function Contributions({ page = 'authored' }) {
           {page === 'authored' && <div className="oss-community-links">
             <a href="https://github.com/meshery" target="_blank" rel="noreferrer"><img src="/opensource-meshery.png" alt="" width="36" height="36" /> Meshery <ArrowUpRight size={16} /></a>
             <a href="https://github.com/layer5io" target="_blank" rel="noreferrer"><img src="/opensource-layer5.png" alt="" width="36" height="36" /> Layer5 <ArrowUpRight size={16} /></a>
+            <a href="https://github.com/blowhorn-ai" target="_blank" rel="noreferrer"><img src="/opensource-blowhorn.png" alt="" width="36" height="36" /> Blowhorn <ArrowUpRight size={16} /></a>
           </div>}
         </section>
         {authored && <><dl className="oss-metrics">
