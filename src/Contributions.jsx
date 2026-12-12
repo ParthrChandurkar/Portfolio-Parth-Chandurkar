@@ -6,6 +6,36 @@ import ContributionActivity from './ContributionActivity.jsx';
 import { groupContributions } from './contribution-groups.mjs';
 
 const stories = {
+  'blowhorn-ai/blowhorn-site#1059': {
+    title: 'Fixing the Analytics documentation placeholder', kind: 'Documentation', icon: BookOpen,
+    summary: 'Proposed formatting the <name> placeholder as inline code so Hugo renders literal text instead of an HTML element. Site-wide HTML validation passed; the full local make check did not complete.',
+    tags: ['Hugo', 'Documentation', 'HTML validation'],
+  },
+  'blowhorn-ai/blowhorn-site#1057': {
+    title: 'Updating Claude Desktop connector setup', kind: 'Documentation', icon: BookOpen,
+    summary: 'Updated the MCP guide with custom connector setup steps and a copyable hosted server URL. Verified the updated tab in Chrome and validated the page HTML.',
+    tags: ['MCP', 'Claude Desktop', 'Documentation'],
+  },
+  'blowhorn-ai/blowhorn-site#1045': {
+    title: 'Preventing unintended downloads from search', kind: 'Engineering', icon: Code2,
+    summary: 'Excluded the download confirmation page from the Pagefind index while preserving the normal download flow. Verified that Windows search leads to the platform-selection page without automatically starting a download.',
+    tags: ['Pagefind', 'Hugo', 'Search'],
+  },
+  'blowhorn-ai/blowhorn-site#1042': {
+    title: 'Recovering missed website deployments', kind: 'Engineering', icon: Code2,
+    summary: 'Made release retries check for an active or successful site run at the pinned commit and request a missing deployment without creating another version commit. Added recovery documentation and regression coverage.',
+    tags: ['CI', 'GitHub Actions', 'Release automation'],
+  },
+  'blowhorn-ai/blowhorn-site#1022': {
+    title: 'Preserving action tables in copied Markdown', kind: 'Engineering', icon: Code2,
+    summary: 'Switched Copy as Markdown to Hugo-rendered Markdown so action tables and links are preserved, with an error and retry state when loading fails. Verified all 35 action rows; the full local check was limited by a WSL timeout.',
+    tags: ['Hugo', 'Markdown', 'Clipboard'],
+  },
+  'blowhorn-ai/blowhorn-site#1021': {
+    title: 'Showing Windows Preview installation requirements', kind: 'Engineering', icon: Code2,
+    summary: 'Added 64-bit Windows 10 or 11 requirements and the Windows Preview installation guide when the installer is available. Clarified macOS labels and verified available and coming-soon states across screen sizes and themes.',
+    tags: ['Hugo', 'Windows', 'Responsive UI'],
+  },
   'meshery/meshery#25095': {
     title: 'Exporting Kubernetes connection diagnostics', kind: 'Engineering', icon: Code2,
     summary: 'Added mesheryctl connection view --diagnostics to export a JSON report for a Kubernetes connection, with an optional saved copy. Reports include recognized Operator, MeshSync, and Broker statuses and diagnostic next steps while omitting credentials, endpoints, identifiers, and raw errors. Added CLI documentation and regression coverage.',
@@ -83,7 +113,7 @@ const stories = {
   },
 };
 const date = value => new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(new Date(value));
-const organizationNames = { meshery: 'Meshery', 'meshery-extensions': 'Meshery Extensions', layer5io: 'Layer5', layer5: 'Layer5', 'open-telemetry': 'OpenTelemetry' };
+const organizationNames = { meshery: 'Meshery', 'meshery-extensions': 'Meshery Extensions', layer5io: 'Layer5', layer5: 'Layer5', 'open-telemetry': 'OpenTelemetry', 'blowhorn-ai': 'Blowhorn' };
 const groups = groupContributions(snapshot.records);
 
 export default function Contributions({ page = 'authored' }) {
@@ -125,7 +155,7 @@ export default function Contributions({ page = 'authored' }) {
           <p className="oss-eyebrow"><GitBranch size={16} /> BUILDING IN THE OPEN</p>
           <h1 id="oss-title">{authored ? <>{page === 'other' ? 'Other projects' : 'Meshery & Layer5'}<br /><span>contributions.</span></> : pageTitle}</h1>
           <p className="oss-lead">Parth Rajesh Chandurkar</p>
-          <p className="oss-description">{page === 'authored' ? 'Engineering updates and documentation across Meshery, Meshery Extensions, and Layer5.' : page === 'other' ? 'Contributions to OpenTelemetry and projects beyond the Meshery and Layer5 ecosystem.' : page === 'reviews' ? 'Code reviews and feedback on contributions by fellow open-source developers.' : 'Upstream reports and improvements I have raised with open-source maintainers.'}</p>
+          <p className="oss-description">{page === 'authored' ? 'Engineering updates and documentation across Meshery, Meshery Extensions, and Layer5.' : page === 'other' ? 'Contributions to Blowhorn, OpenTelemetry, and projects beyond the Meshery and Layer5 ecosystem.' : page === 'reviews' ? 'Code reviews and feedback on contributions by fellow open-source developers.' : 'Upstream reports and improvements I have raised with open-source maintainers.'}</p>
           {!authored && <p className="oss-footnote">Verified {date(snapshot.verifiedAt)}</p>}
           {page === 'authored' && <div className="oss-community-links">
             <a href="https://github.com/meshery" target="_blank" rel="noreferrer"><img src="/opensource-meshery.png" alt="" width="36" height="36" /> Meshery <ArrowUpRight size={16} /></a>

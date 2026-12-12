@@ -24,7 +24,7 @@ async function search(query) {
   }
 }
 // Search discovers contributions; individual PR records establish merge status.
-const found = await search(`is:pr author:${author} org:meshery org:meshery-extensions org:layer5io org:layer5 org:open-telemetry`);
+const found = await search(`is:pr author:${author} org:meshery org:meshery-extensions org:layer5io org:layer5 org:open-telemetry org:blowhorn-ai`);
 // GitHub search can lag behind PR creation. Recheck known and explicitly supplied PRs directly.
 const previous = JSON.parse(await readFile(new URL('../src/data/contributions.json', import.meta.url), 'utf8'));
 const paths = new Set(found.map(item => new URL(item.pull_request.url).pathname.slice(1)));
