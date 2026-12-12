@@ -4,13 +4,13 @@ import { readFile } from 'node:fs/promises';
 
 const snapshot = JSON.parse(await readFile(new URL('../src/data/contributions.json', import.meta.url), 'utf8'));
 
-test('Blowhorn authored contributions remain included in refreshes and other projects', async () => {
+test('Blowhorn authored contributions remain included in refreshes and the ecosystem', async () => {
   const { groupContributions } = await import('../src/contribution-groups.mjs');
   const { authored, other } = groupContributions(snapshot.records);
   for (const number of [1021, 1022, 1042, 1045, 1057, 1059]) {
-    assert.ok(other.some(pr => pr.repository === 'blowhorn-ai/blowhorn-site' && pr.number === number));
+    assert.ok(authored.some(pr => pr.repository === 'blowhorn-ai/blowhorn-site' && pr.number === number));
   }
-  assert.ok(!authored.some(pr => pr.repository.startsWith('blowhorn-ai/')));
+  assert.ok(!other.some(pr => pr.repository.startsWith('blowhorn-ai/')));
   const sync = await readFile(new URL('../scripts/sync-contributions.mjs', import.meta.url), 'utf8');
   assert.ok(sync.includes('org:blowhorn-ai'));
 });

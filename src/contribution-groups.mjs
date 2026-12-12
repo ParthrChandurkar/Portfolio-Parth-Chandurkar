@@ -1,12 +1,12 @@
-const mesheryLayer5Organizations = new Set(['meshery', 'meshery-extensions', 'layer5io', 'layer5']);
+const layer5EcosystemOrganizations = new Set(['meshery', 'meshery-extensions', 'layer5io', 'layer5', 'blowhorn-ai']);
 
-export function isMesheryLayer5(pr) {
-  return mesheryLayer5Organizations.has(pr.repository.split('/')[0].toLowerCase());
+export function isLayer5Ecosystem(pr) {
+  return layer5EcosystemOrganizations.has(pr.repository.split('/')[0].toLowerCase());
 }
 
 export function groupContributions(records) {
   return {
-    authored: records.filter(isMesheryLayer5),
-    other: records.filter(pr => !isMesheryLayer5(pr)),
+    authored: records.filter(isLayer5Ecosystem),
+    other: records.filter(pr => !isLayer5Ecosystem(pr)),
   };
 }
