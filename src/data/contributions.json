@@ -1,6 +1,6 @@
 {
   "author": "ParthrChandurkar",
-  "verifiedAt": "2026-12-08T10:10:58.625Z",
+  "verifiedAt": "2026-12-12T17:18:11.295Z",
   "records": [
     {
       "id": 5665734632,
@@ -200,13 +200,97 @@
   ],
   "reviews": [
     {
+      "id": 5773394159,
+      "number": 3456,
+      "title": "[docs]: fix CSS text color variable example in CONTRIBUTING.md",
+      "repository": "meshery/meshery.io",
+      "url": "https://github.com/meshery/meshery.io/pull/3456",
+      "prAuthor": "srishtimishra520-beep",
+      "status": "open",
+      "reviewState": "APPROVED",
+      "reviewedAt": "2026-12-12T06:45:42Z",
+      "reviewUrl": "https://github.com/meshery/meshery.io/pull/3456#pullrequestreview-6311474287"
+    },
+    {
+      "id": 5780441574,
+      "number": 1095,
+      "title": "fix(compare): point the LinkedIn scheduling links at the live help page",
+      "repository": "blowhorn-ai/blowhorn-site",
+      "url": "https://github.com/blowhorn-ai/blowhorn-site/pull/1095",
+      "prAuthor": "VanshajPoonia",
+      "status": "open",
+      "reviewState": "APPROVED",
+      "reviewedAt": "2026-12-12T06:41:44Z",
+      "reviewUrl": "https://github.com/blowhorn-ai/blowhorn-site/pull/1095#pullrequestreview-6311450821"
+    },
+    {
+      "id": 5778334992,
+      "number": 29,
+      "title": "docs: add blowhorn-ai to help wanted issue search",
+      "repository": "layer5io/containers-101-workshop",
+      "url": "https://github.com/layer5io/containers-101-workshop/pull/29",
+      "prAuthor": "BABY-CLOUD001",
+      "status": "open",
+      "reviewState": "APPROVED",
+      "reviewedAt": "2026-12-11T16:25:00Z",
+      "reviewUrl": "https://github.com/layer5io/containers-101-workshop/pull/29#pullrequestreview-6302328370"
+    },
+    {
+      "id": 5777337583,
+      "number": 8819,
+      "title": "[Hugo] Fix Adventures of Five & Friends card image cut off on /community/",
+      "repository": "layer5io/layer5",
+      "url": "https://github.com/layer5io/layer5/pull/8819",
+      "prAuthor": "ayanasarkar",
+      "status": "open",
+      "reviewState": "APPROVED",
+      "reviewedAt": "2026-12-11T15:12:06Z",
+      "reviewUrl": "https://github.com/layer5io/layer5/pull/8819#pullrequestreview-6301131535"
+    },
+    {
+      "id": 5764142503,
+      "number": 1061,
+      "title": "fix(docs): flag only the private repo in the docs sync",
+      "repository": "blowhorn-ai/blowhorn-site",
+      "url": "https://github.com/blowhorn-ai/blowhorn-site/pull/1061",
+      "prAuthor": "VanshajPoonia",
+      "status": "merged",
+      "reviewState": "APPROVED",
+      "reviewedAt": "2026-12-11T06:07:55Z",
+      "reviewUrl": "https://github.com/blowhorn-ai/blowhorn-site/pull/1061#pullrequestreview-6293882386"
+    },
+    {
+      "id": 5763216577,
+      "number": 1060,
+      "title": "fix(site): align Windows download details",
+      "repository": "blowhorn-ai/blowhorn-site",
+      "url": "https://github.com/blowhorn-ai/blowhorn-site/pull/1060",
+      "prAuthor": "chinmayy777",
+      "status": "open",
+      "reviewState": "APPROVED",
+      "reviewedAt": "2026-12-11T05:58:56Z",
+      "reviewUrl": "https://github.com/blowhorn-ai/blowhorn-site/pull/1060#pullrequestreview-6293799138"
+    },
+    {
+      "id": 5601854934,
+      "number": 943,
+      "title": "fix(search): theme Pagefind modal with tokens and fix open/focus handling",
+      "repository": "blowhorn-ai/blowhorn-site",
+      "url": "https://github.com/blowhorn-ai/blowhorn-site/pull/943",
+      "prAuthor": "Prakhar1Ojha",
+      "status": "open",
+      "reviewState": "CHANGES_REQUESTED",
+      "reviewedAt": "2026-12-09T10:01:33Z",
+      "reviewUrl": "https://github.com/blowhorn-ai/blowhorn-site/pull/943#pullrequestreview-6257994242"
+    },
+    {
       "id": 5650490215,
       "number": 3376,
       "title": "[Catalog] Fix CLI design import instructions",
       "repository": "meshery/meshery.io",
       "url": "https://github.com/meshery/meshery.io/pull/3376",
       "prAuthor": "Aakriti0207",
-      "status": "open",
+      "status": "merged",
       "reviewState": "APPROVED",
       "reviewedAt": "2026-12-05T04:58:09Z",
       "reviewUrl": "https://github.com/meshery/meshery.io/pull/3376#pullrequestreview-6200656136"
@@ -278,7 +362,7 @@
       "repository": "layer5io/layer5",
       "url": "https://github.com/layer5io/layer5/pull/8572",
       "prAuthor": "BarbieRajput",
-      "status": "open",
+      "status": "merged",
       "reviewState": "CHANGES_REQUESTED",
       "reviewedAt": "2026-12-04T06:22:50Z",
       "reviewUrl": "https://github.com/layer5io/layer5/pull/8572#pullrequestreview-6184392295"
@@ -514,15 +598,59 @@
   ],
   "issues": [
     {
+      "id": 6925149392,
+      "number": 1058,
+      "title": "[Docs] Unescaped <name> placeholder breaks Analytics guide HTML validation",
+      "repository": "blowhorn-ai/blowhorn-site",
+      "url": "https://github.com/blowhorn-ai/blowhorn-site/issues/1058",
+      "status": "open",
+      "stateReason": null,
+      "createdAt": "2026-12-10T16:26:40Z",
+      "closedAt": null
+    },
+    {
+      "id": 6902698710,
+      "number": 1047,
+      "title": "[Website] Update Claude Desktop setup instructions for the hosted Blowhorn MCP server",
+      "repository": "blowhorn-ai/blowhorn-site",
+      "url": "https://github.com/blowhorn-ai/blowhorn-site/issues/1047",
+      "status": "closed",
+      "stateReason": "completed",
+      "createdAt": "2026-12-09T18:19:46Z",
+      "closedAt": "2026-12-12T07:59:25Z"
+    },
+    {
+      "id": 6890510188,
+      "number": 1044,
+      "title": "[Website] Searching for “download” starts the macOS installer on Windows",
+      "repository": "blowhorn-ai/blowhorn-site",
+      "url": "https://github.com/blowhorn-ai/blowhorn-site/issues/1044",
+      "status": "closed",
+      "stateReason": "completed",
+      "createdAt": "2026-12-09T08:03:45Z",
+      "closedAt": "2026-12-10T07:36:23Z"
+    },
+    {
+      "id": 6877282780,
+      "number": 1041,
+      "title": "[CI] Retrying a failed release job skips the website redeploy",
+      "repository": "blowhorn-ai/blowhorn-site",
+      "url": "https://github.com/blowhorn-ai/blowhorn-site/issues/1041",
+      "status": "closed",
+      "stateReason": "completed",
+      "createdAt": "2026-12-08T17:42:38Z",
+      "closedAt": "2026-12-08T19:42:19Z"
+    },
+    {
       "id": 6840878990,
       "number": 1020,
       "title": "[Docs] Copy as Markdown omits the All actions table",
       "repository": "blowhorn-ai/blowhorn-site",
       "url": "https://github.com/blowhorn-ai/blowhorn-site/issues/1020",
-      "status": "open",
-      "stateReason": null,
+      "status": "closed",
+      "stateReason": "completed",
       "createdAt": "2026-12-07T07:45:52Z",
-      "closedAt": null
+      "closedAt": "2026-12-08T17:53:14Z"
     },
     {
       "id": 6840628189,
@@ -530,10 +658,10 @@
       "title": "[Website] Show Windows Preview requirements in the Download page’s “What you need” section",
       "repository": "blowhorn-ai/blowhorn-site",
       "url": "https://github.com/blowhorn-ai/blowhorn-site/issues/1019",
-      "status": "open",
-      "stateReason": null,
+      "status": "closed",
+      "stateReason": "completed",
       "createdAt": "2026-12-07T07:29:07Z",
-      "closedAt": null
+      "closedAt": "2026-12-11T09:03:27Z"
     },
     {
       "id": 6816289978,
@@ -585,10 +713,10 @@
       "title": "[Catalog] CLI import help shows a deploy command and an outdated docs link",
       "repository": "meshery/meshery.io",
       "url": "https://github.com/meshery/meshery.io/issues/3367",
-      "status": "open",
-      "stateReason": null,
+      "status": "closed",
+      "stateReason": "completed",
       "createdAt": "2026-12-03T18:07:39Z",
-      "closedAt": null
+      "closedAt": "2026-12-08T21:21:00Z"
     },
     {
       "id": 6775177317,
