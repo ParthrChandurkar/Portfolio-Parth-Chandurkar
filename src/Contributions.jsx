@@ -6,9 +6,64 @@ import ContributionActivity from './ContributionActivity.jsx';
 import { groupContributions } from './contribution-groups.mjs';
 
 const stories = {
+  'blowhorn-ai/blowhorn-site#1269': {
+    title: 'Keeping production deploys separate from PR previews', kind: 'Engineering', icon: Code2,
+    summary: 'Proposed removing obsolete production files from GitHub Pages while preserving PR previews and site configuration. Added retries for concurrent deployments and regression tests.',
+    tags: ['GitHub Actions', 'Deployment'],
+  },
+  'blowhorn-ai/blowhorn-site#1267': {
+    title: 'Preventing duplicate support cases', kind: 'Engineering', icon: Code2,
+    summary: 'Added unique submission IDs and a database constraint so retrying an interrupted request or submitting it concurrently cannot create a second case.',
+    tags: ['Cloudflare D1', 'Forms', 'Retries'],
+  },
+  'blowhorn-ai/blowhorn-site#1245': {
+    title: 'Restoring missing content in the full Markdown export', kind: 'Engineering', icon: Code2,
+    summary: 'Reused rendered page Markdown in llms-full.txt so generated tables appear in the export instead of raw Hugo shortcodes.',
+    tags: ['Hugo', 'Markdown'],
+  },
+  'blowhorn-ai/blowhorn-site#1231': {
+    title: 'Loading platform videos only on playback', kind: 'Engineering', icon: Code2,
+    summary: 'Deferred platform video downloads until visitors press play. Verified that the homepage makes no initial requests for those videos in the browser.',
+    tags: ['Performance', 'Video'],
+  },
+  'blowhorn-ai/blowhorn-site#1228': {
+    title: 'Restoring filtered integration navigation', kind: 'Engineering', icon: Code2,
+    summary: 'Made category links clear the active action filter before scrolling to the target section. Preserved browser history navigation and modified clicks.',
+    tags: ['Navigation', 'Filters'],
+  },
+  'blowhorn-ai/blowhorn-site#1226': {
+    title: 'Making clipboard feedback consistent', kind: 'Engineering', icon: Code2,
+    summary: 'Standardized success and failure feedback across four copy controls, from brand colors to Markdown, with screen-reader announcements and support for both themes.',
+    tags: ['Clipboard', 'Accessibility'],
+  },
+  'layer5io/docs#1436': {
+    title: 'Clarifying shared mail server settings', kind: 'Documentation', icon: BookOpen,
+    summary: 'Updated two Layer5 guides to match the provider-neutral labels in the Organization Email tab and clarified when Layer5 sends mail.',
+    tags: ['Documentation', 'Email'],
+  },
+  'blowhorn-ai/blowhorn-site#1212': {
+    title: 'Explaining how Voices are counted', kind: 'Engineering', icon: Code2,
+    summary: 'Added interactive publishing examples and diagrams to all five Voices pricing FAQs, with keyboard navigation and responsive layouts.',
+    tags: ['Pricing', 'Accessibility'],
+  },
+  'blowhorn-ai/blowhorn-site#1163': {
+    title: 'Keeping security.txt in production builds', kind: 'Engineering', icon: Code2,
+    summary: 'Included the hidden .well-known directory in the production upload and added a check of the downloaded artifact before publishing to GitHub Pages.',
+    tags: ['GitHub Actions', 'Deployment'],
+  },
+  'meshery/meshery#25703': {
+    title: 'Correcting Meshery Operator readiness checks', kind: 'Engineering', icon: Code2,
+    summary: 'Updated mesheryctl checks for the Operator and its dependencies. Added coverage for pending Operators and documented how to configure the manager command for custom image mirrors.',
+    tags: ['Go', 'mesheryctl', 'Kubernetes'],
+  },
+  'blowhorn-ai/blowhorn-site#1136': {
+    title: 'Helping readers recover from failed copies', kind: 'Engineering', icon: Code2,
+    summary: 'Added a visible failure message when the browser rejects a clipboard write. Screen readers announce how to copy manually, and the button resets for another attempt.',
+    tags: ['Clipboard', 'Accessibility'],
+  },
   'blowhorn-ai/blowhorn-site#1059': {
     title: 'Fixing the Analytics documentation placeholder', kind: 'Documentation', icon: BookOpen,
-    summary: 'Proposed formatting the <name> placeholder as inline code so Hugo renders literal text instead of an HTML element. Site-wide HTML validation passed; the full local make check did not complete.',
+    summary: 'Formatted the <name> placeholder as inline code so Hugo renders literal text instead of an HTML element. Site-wide HTML validation passed; the full local make check did not complete.',
     tags: ['Hugo', 'Documentation', 'HTML validation'],
   },
   'blowhorn-ai/blowhorn-site#1057': {
