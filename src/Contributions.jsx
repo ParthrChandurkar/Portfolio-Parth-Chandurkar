@@ -6,9 +6,54 @@ import ContributionActivity from './ContributionActivity.jsx';
 import { groupContributions } from './contribution-groups.mjs';
 
 const stories = {
+  'blowhorn-ai/blowhorn-mcp#175': {
+    title: 'Tracking the exact publish workflow', kind: 'Engineering', icon: Code2,
+    summary: 'Made the release command wait for the workflow ID returned by GitHub so an unrelated successful run cannot advance a release. Added tests for delayed starts, failures, and timeouts.',
+    tags: ['GitHub Actions', 'Releases'],
+  },
+  'meshery/schemas#1597': {
+    title: 'Preserving metadata in legacy Meshery designs', kind: 'Engineering', icon: Code2,
+    summary: 'Preserved design metadata during conversion and handled typed nil metadata as an empty object on export. Added validation for explicit null namespace flags while retaining string and boolean support.',
+    tags: ['Go', 'Schemas', 'Compatibility'],
+  },
+  'blowhorn-ai/blowhorn-site#1430': {
+    title: 'Preventing stale deployments from rolling back production', kind: 'Engineering', icon: Code2,
+    summary: 'Updated the publisher to identify the last production commit even after a preview deployment, so rerunning an older workflow cannot overwrite a newer site.',
+    tags: ['GitHub Pages', 'CI'],
+  },
+  'blowhorn-ai/blowhorn-site#1423': {
+    title: 'Including API operations in Markdown exports', kind: 'Engineering', icon: Code2,
+    summary: 'Built a Markdown renderer that shares operation data with the HTML reference. Copied API documentation now includes operations and their request and response schemas.',
+    tags: ['Markdown', 'API reference'],
+  },
+  'blowhorn-ai/blowhorn-site#1422': {
+    title: 'Keeping API schema columns readable', kind: 'Engineering', icon: Code2,
+    summary: 'Restored column widths and enabled wrapping so long parameter names and types no longer overlap on desktop. Kept the mobile layout unchanged.',
+    tags: ['CSS', 'API reference'],
+  },
+  'blowhorn-ai/blowhorn-site#1346': {
+    title: 'Counting support cases instead of retries', kind: 'Engineering', icon: Code2,
+    summary: 'Made case creation and quota updates atomic so retries of the same submission do not consume extra hourly quota. Added regression tests for concurrent requests.',
+    tags: ['Rate limiting', 'Concurrency'],
+  },
+  'blowhorn-ai/blowhorn-site#1307': {
+    title: 'Synchronizing cookie consent across tabs', kind: 'Engineering', icon: Code2,
+    summary: 'Made consent changes apply across browser tabs. Withdrawing consent now stops analytics and clears stored attribution, including stale data on page load.',
+    tags: ['Privacy', 'Browser storage'],
+  },
+  'blowhorn-ai/blowhorn-site#1298': {
+    title: 'Accepting valid URL-encoded support messages', kind: 'Engineering', icon: Code2,
+    summary: 'Adjusted the support form request limit to account for URL encoding and normalized line breaks before checking message length.',
+    tags: ['Forms', 'Validation'],
+  },
+  'blowhorn-ai/tells#191': {
+    title: 'Respecting opt-outs when browser storage is blocked', kind: 'Engineering', icon: Code2,
+    summary: 'Kept the report collection preference in memory when localStorage is unavailable so subsequent inspections respect the opt-out. Added unit and browser tests.',
+    tags: ['Privacy', 'Browser storage'],
+  },
   'blowhorn-ai/blowhorn-site#1269': {
     title: 'Keeping production deploys separate from PR previews', kind: 'Engineering', icon: Code2,
-    summary: 'Proposed removing obsolete production files from GitHub Pages while preserving PR previews and site configuration. Added retries for concurrent deployments and regression tests.',
+    summary: 'Removed obsolete production files from GitHub Pages while preserving PR previews and site configuration. Added retries for concurrent deployments and regression tests.',
     tags: ['GitHub Actions', 'Deployment'],
   },
   'blowhorn-ai/blowhorn-site#1267': {
@@ -158,7 +203,7 @@ const stories = {
   },
   'meshery/meshery-adapter-library#214': {
     title: 'Updating the adapter library build tools', kind: 'Engineering', icon: Code2,
-    summary: 'Proposed a Go toolchain upgrade and a matching golangci-lint update in CI for the Meshery Adapter Library.',
+    summary: 'Upgraded the Meshery Adapter Library to Go 1.27.1 and updated golangci-lint to v2.15.0 in CI for compatibility.',
     tags: ['Go', 'GitHub Actions', 'Linting'],
   },
   'layer5io/docs#1378': {
