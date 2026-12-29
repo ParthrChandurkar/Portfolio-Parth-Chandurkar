@@ -38,19 +38,8 @@ test('snapshot stays newest first for contribution rows and home preview', () =>
   assert.deepEqual(dates, [...dates].sort((a, b) => b - a));
 });
 
-test('reviewed PRs are unique, independently authored, and link to submitted reviews', () => {
-  assert.equal(new Set(snapshot.reviews.map(pr => pr.id)).size, snapshot.reviews.length);
-  for (const review of snapshot.reviews) {
-    assert.notEqual(review.prAuthor.toLowerCase(), snapshot.author.toLowerCase());
-    assert.ok(['APPROVED', 'CHANGES_REQUESTED', 'COMMENTED', 'DISMISSED'].includes(review.reviewState));
-    assert.ok(['open', 'closed', 'merged'].includes(review.status));
-    assert.ok(Number.isFinite(Date.parse(review.reviewedAt)));
-    assert.equal(review.url, `https://github.com/${review.repository}/pull/${review.number}`);
-    assert.ok(review.reviewUrl.startsWith(`${review.url}#pullrequestreview-`));
-    assert.ok(!snapshot.records.some(pr => pr.id === review.id));
-  }
-  const dates = snapshot.reviews.map(pr => Date.parse(pr.reviewedAt));
-  assert.deepEqual(dates, [...dates].sort((a, b) => b - a));
+test('the public snapshot excludes PR reviews', () => {
+  assert.equal(Object.hasOwn(snapshot, 'reviews'), false);
 });
 
 test('created issues use issue URLs and keep closed status separate from merged PRs', () => {

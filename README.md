@@ -118,7 +118,7 @@ Rebuild before previewing changes. Preview does not rebuild the app or publish i
 
 ### Open-source Contributions
 
-Authored PRs are split by repository owner: the Layer5 ecosystem tab at `/opensource` contains `meshery`, `meshery-extensions`, `layer5io`, `layer5`, and `blowhorn-ai`; `/opensource/other` contains other organizations present in the verified snapshot, including OpenTelemetry. Counts, organization filters, and GitHub activity links are scoped to the selected group. The existing reviewed-PR and created-issue pages remain independent and cover all organizations. Both authored pages support direct visits and trailing-slash URLs.
+Authored PRs are split by repository owner: the Layer5 ecosystem tab at `/opensource` contains `meshery`, `meshery-extensions`, `layer5io`, `layer5`, and `blowhorn-ai`; `/opensource/other` contains other organizations present in the verified snapshot, including OpenTelemetry. Counts, organization filters, and GitHub activity links are scoped to the selected group. The issues page covers all organizations. Both authored pages support direct visits and trailing-slash URLs.
 
 The contribution pages show selected, verified merged and open pull requests authored by `ParthrChandurkar` across Meshery, Meshery Extensions, Layer5, Blowhorn, and OpenTelemetry. Contributions appear as full-width dated rows, newest first, with status and organization filters, search, direct PR links, and a verification date. Closed, unmerged PRs and the community introduction (`meshery/meshery#22413`) are excluded. The sync script preserves that exclusion on future refreshes.
 
@@ -126,7 +126,7 @@ The homepage previews the three newest open PRs from the same snapshot in `src/C
 
 As verified on 29 December 2026, the portfolio includes 41 authored PRs: 39 merged and two open. The Layer5 ecosystem contains 40 PRs, including 23 across Blowhorn's website, MCP, and Tells repositories. Other projects contains one merged OpenTelemetry PR. Linkerd integration (#670) and Adapter Library MeshModel generation (#215) remain open.
 
-Separate searchable pages show [reviewed PRs](https://parth-chandurkar.vercel.app/opensource/reviews) and [created upstream issues](https://parth-chandurkar.vercel.app/opensource/issues); `/opensource` contains authored PRs only. Shared navigation highlights the current page. Existing `/opensource#reviews` and `/opensource#issues` links resolve to the new routes. Reviews exclude self-authored PRs and show the latest submitted review per PR, including its outcome, date, direct review link, original author, and independent PR status. Pending reviews are excluded; dismissed reviews retain their label. Created issues include open and closed reports. Neither category contributes to the authored-PR totals. The current snapshot includes 60 reviewed PRs and 40 created issues.
+The [issues page](https://parth-chandurkar.vercel.app/opensource/issues) lists 40 open and closed upstream issues separately from authored PRs. Old review links return to the ecosystem page.
 
 ```bash
 npm run sync:contributions
@@ -137,7 +137,7 @@ If a new PR is missing from GitHub search, supply its URL directly: `npm run syn
 
 For larger refreshes, set `GITHUB_TOKEN` or `GH_TOKEN` in the sync process environment to use authenticated GitHub API limits. Never commit tokens or place them in browser-facing Vite variables. Search is restricted to public activity even when authenticated, and explicitly supplied private PRs are rejected. Without either variable, the sync continues to work anonymously subject to the lower rate limit.
 
-The sync script queries GitHub's public API, checks each PR's merge status, paginates submitted reviews, and verifies created issues before writing `src/data/contributions.json`. All categories refresh together; an API failure leaves the previous snapshot intact. Review and commit this snapshot to publish refreshed statuses; visitors do not call GitHub at runtime. Unauthenticated GitHub API rate limits apply; reviewing many PRs consumes more requests than the authored-PR refresh alone.
+The sync script queries GitHub's public API, checks each PR's merge status, and verifies created issues before writing `src/data/contributions.json`. All categories refresh together; an API failure leaves the previous snapshot intact. Review and commit this snapshot to publish refreshed statuses; visitors do not call GitHub at runtime. Unauthenticated GitHub API rate limits apply.
 
 Edit curated contribution summaries in `src/Contributions.jsx` and page styles in `src/contributions.css`. Newly discovered PRs use their GitHub titles until a summary is added. Organization logos are stored locally in `public/opensource-*.png`.
 
@@ -203,7 +203,7 @@ Before publishing content changes, verify:
 
 ## Deployment
 
-The public site is deployed on Vercel. Build settings are managed through the connected Vercel project; `vercel.json` rewrites `/opensource`, `/opensource/reviews`, and `/opensource/issues` (including trailing-slash variants) to the app entry point so direct visits and refreshes work.
+The public site is deployed on Vercel. Build settings are managed through the connected Vercel project; `vercel.json` rewrites `/opensource`, `/opensource/other`, and `/opensource/issues` (including trailing-slash variants) to the app entry point so direct visits and refreshes work.
 
 ### Build Configuration
 

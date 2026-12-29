@@ -221,7 +221,7 @@ export default function Contributions({ page = 'authored' }) {
   const records = groups[page] || [];
   const organizations = [...new Set(records.map(pr => pr.repository.split('/')[0]))].sort();
   const allPrsUrl = 'https://github.com/pulls?q=' + encodeURIComponent(`is:pr author:${snapshot.author} ${page === 'other' ? '-org:meshery -org:meshery-extensions -org:layer5io -org:layer5 -org:blowhorn-ai' : 'org:meshery org:meshery-extensions org:layer5io org:layer5 org:blowhorn-ai'}`);
-  const pageTitle = page === 'authored' ? 'Layer5 ecosystem PRs.' : page === 'other' ? 'Other project PRs.' : page === 'reviews' ? 'Reviewed PRs.' : 'Issues created.';
+  const pageTitle = page === 'authored' ? 'Layer5 ecosystem PRs.' : page === 'other' ? 'Other project PRs.' : 'Issues created.';
   const [status, setStatus] = useState('all');
   const [organization, setOrganization] = useState('all');
   const [query, setQuery] = useState('');
@@ -250,12 +250,12 @@ export default function Contributions({ page = 'authored' }) {
         <a href="/" className="oss-back"><ArrowLeft size={16} /> Portfolio</a>
       </header>
       <main className="oss-main">
-        <nav className="oss-activity-nav" aria-label="Contribution pages">{[['authored', '/opensource', 'Layer5 ecosystem', groups.authored.length], ['other', '/opensource/other', 'Other projects', groups.other.length], ['reviews', '/opensource/reviews', 'Reviewed PRs', snapshot.reviews.length], ['issues', '/opensource/issues', 'Issues created', snapshot.issues.length]].map(([id, href, label, count]) => <a key={id} href={href} aria-current={page === id ? 'page' : undefined}>{label} <span>{count}</span></a>)}</nav>
+        <nav className="oss-activity-nav" aria-label="Contribution pages">{[['authored', '/opensource', 'Layer5 ecosystem', groups.authored.length], ['other', '/opensource/other', 'Other projects', groups.other.length], ['issues', '/opensource/issues', 'Issues created', snapshot.issues.length]].map(([id, href, label, count]) => <a key={id} href={href} aria-current={page === id ? 'page' : undefined}>{label} <span>{count}</span></a>)}</nav>
         <section className={`oss-intro ${authored ? '' : 'oss-intro-compact'}`} aria-labelledby="oss-title">
           <p className="oss-eyebrow"><GitBranch size={16} /> BUILDING IN THE OPEN</p>
           <h1 id="oss-title">{authored ? <>{page === 'other' ? 'Other projects' : 'Layer5 ecosystem'}<br /><span>contributions.</span></> : pageTitle}</h1>
           <p className="oss-lead">Parth Rajesh Chandurkar</p>
-          <p className="oss-description">{page === 'authored' ? 'Engineering updates and documentation across Meshery, Layer5, and Blowhorn.' : page === 'other' ? 'Contributions to OpenTelemetry and projects beyond the Layer5 ecosystem.' : page === 'reviews' ? 'Code reviews and feedback on contributions by fellow open-source developers.' : 'Upstream reports and improvements I have raised with open-source maintainers.'}</p>
+          <p className="oss-description">{page === 'authored' ? 'Engineering updates and documentation across Meshery, Layer5, and Blowhorn.' : page === 'other' ? 'Contributions to OpenTelemetry and projects beyond the Layer5 ecosystem.' : 'Upstream reports and improvements I have raised with open-source maintainers.'}</p>
           {!authored && <p className="oss-footnote">Verified {date(snapshot.verifiedAt)}</p>}
           {page === 'authored' && <div className="oss-community-links">
             <a href="https://github.com/meshery" target="_blank" rel="noreferrer"><img src="/opensource-meshery.png" alt="" width="36" height="36" /> Meshery <ArrowUpRight size={16} /></a>
@@ -300,7 +300,7 @@ export default function Contributions({ page = 'authored' }) {
           <p className="oss-footnote">Selected merged and open pull requests authored by @{snapshot.author}, newest first. Statuses reflect the verification date above; GitHub has the latest review activity. Introduction and closed, unmerged PRs are excluded.</p>
         </section>
         </>}
-        {!authored && <ContributionActivity kind={page} records={snapshot[page]} author={snapshot.author} />}
+        {!authored && <ContributionActivity records={snapshot.issues} author={snapshot.author} />}
         <section className="oss-closing"><GitBranch size={30} /><div><h2>Learning by contributing.</h2><p>From maintaining build tooling to documenting APIs, every contribution is a chance to understand how shared systems work.</p></div><a href="https://github.com/ParthrChandurkar" target="_blank" rel="noreferrer">Follow my work <ArrowUpRight size={17} /></a></section>
       </main>
       <footer className="oss-footer"><span>Parth Rajesh Chandurkar</span><a href="/#contact">Get in touch <ArrowUpRight size={15} /></a></footer>

@@ -50,24 +50,6 @@ for (const path of paths) {
   });
 }
 records.sort((a, b) => new Date(b.mergedAt || b.createdAt) - new Date(a.mergedAt || a.createdAt));
-const reviews = [];
-for (const item of await search(`is:pr reviewed-by:${author} -author:${author} -user:${author}`)) {
-  const path = new URL(item.pull_request.url).pathname.slice(1);
-  const pr = await github(path);
-  const submitted = [];
-  for (let page = 1; ; page += 1) {
-    const batch = await github(`${path}/reviews?per_page=100&page=${page}`);
-    submitted.push(...batch.filter(review => review.user?.login.toLowerCase() === author.toLowerCase() && review.submitted_at && review.state !== 'PENDING'));
-    if (batch.length < 100) break;
-  }
-  submitted.sort((a, b) => new Date(b.submitted_at) - new Date(a.submitted_at) || b.id - a.id);
-  if (!submitted.length || pr.user.login.toLowerCase() === author.toLowerCase()) continue;
-  const review = submitted[0];
-  reviews.push({ id: pr.id, number: pr.number, title: pr.title, repository: pr.base.repo.full_name,
-    url: pr.html_url, prAuthor: pr.user.login, status: pr.merged_at ? 'merged' : pr.state,
-    reviewState: review.state, reviewedAt: review.submitted_at, reviewUrl: review.html_url });
-}
-reviews.sort((a, b) => new Date(b.reviewedAt) - new Date(a.reviewedAt));
 const issues = [];
 for (const item of await search(`is:issue author:${author} -user:${author}`)) {
   const issue = await github(new URL(item.url).pathname.slice(1));
@@ -79,5 +61,5 @@ for (const item of await search(`is:issue author:${author} -user:${author}`)) {
 issues.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 const directory = new URL('../src/data/', import.meta.url);
 await mkdir(directory, { recursive: true });
-await writeFile(new URL('contributions.json', directory), `${JSON.stringify({ author, verifiedAt: new Date().toISOString(), records, reviews, issues }, null, 2)}\n`);
-console.log(`Verified ${records.length} authored PRs, ${reviews.length} reviewed PRs, and ${issues.length} issues for ${author}.`);
+await writeFile(new URL('contributions.json', directory), `${JSON.stringify({ author, verifiedAt: new Date().toISOString(), records, issues }, null, 2)}\n`);
+console.log(`Verified ${records.length} authored PRs and ${issues.length} issues for ${author}.`);
